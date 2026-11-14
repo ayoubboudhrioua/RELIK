@@ -206,7 +206,7 @@ Le fonctionnement détaillé est décrit dans [`docs/ARCHITECTURE.md`](docs/ARCH
 
 Traduction française de l'interface (`src/content/fr.js`), annulation après suppression d'un objet,
 Logbooks complets pour plus d'objets, ajout de photos par les utilisateurs, QR codes vers les fiches,
-base de données SQLite ou MongoDB, déploiement en ligne.
+base de données SQLite ou MongoDB , communication entre les utilisateurs pour se négocier entre eux 
 
 ## Crédits
 
