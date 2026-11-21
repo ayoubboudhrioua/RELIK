@@ -3,6 +3,7 @@ import { DymoLabel } from '../../components/DymoLabel/DymoLabel.jsx'
 import { en } from '../../content/en.js'
 import { format, countText } from '../../content/format.js'
 import styles from './ArchiveIndex.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.archive
 
@@ -21,9 +22,13 @@ export function ArchiveIndex({ objects, onQuickLook }) {
             </th>
             <th scope="col">{h.accession}</th>
             <th scope="col">{h.name}</th>
-            <th scope="col" className={styles.hideNarrow}>{h.maker}</th>
+            <th scope="col" className={styles.hideNarrow}>
+              {h.maker}
+            </th>
             <th scope="col">{h.year}</th>
-            <th scope="col" className={styles.hideNarrow}>{h.category}</th>
+            <th scope="col" className={styles.hideNarrow}>
+              {h.category}
+            </th>
             <th scope="col">
               <span className="visually-hidden">{h.look}</span>
             </th>
@@ -34,7 +39,13 @@ export function ArchiveIndex({ objects, onQuickLook }) {
             <tr key={object.id}>
               <td className={styles.photoCol}>
                 <span className={styles.thumb}>
-                  <img src={`/images/${object.image}`} alt="" data-flip-id={object.id} loading="lazy" />
+                  <img
+                    src={`/images/${object.image}`}
+                    {...imageSize(object.image)}
+                    alt=""
+                    data-flip-id={object.id}
+                    loading="lazy"
+                  />
                 </span>
               </td>
               <td>

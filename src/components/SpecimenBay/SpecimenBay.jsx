@@ -4,6 +4,7 @@ import { DymoLabel } from '../DymoLabel/DymoLabel.jsx'
 import { en } from '../../content/en.js'
 import { useRevealOnce } from '../../hooks/useRevealOnce.js'
 import styles from './SpecimenBay.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 // A recessed, lit bay holding one object photograph (a transparent cut-out),
 // with its accession label and caption. The whole bay links to the Logbook.
@@ -73,6 +74,7 @@ export function SpecimenBay({
             <img
               className={styles.photo}
               src={`/images/${object.image}`}
+              {...imageSize(object.image)}
               alt={object.alt}
               loading={priority ? 'eager' : 'lazy'}
               fetchPriority={priority ? 'high' : undefined}

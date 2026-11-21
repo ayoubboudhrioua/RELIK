@@ -64,7 +64,9 @@
   padding: var(--space-5) var(--space-6);
   border-radius: var(--radius-case);
   background: var(--graphite);
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000;
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000;
 }
 
 .counters {
@@ -164,7 +166,9 @@
   padding: var(--space-4);
   border-radius: var(--radius-key);
   background: #bdb29b;
-  box-shadow: var(--shadow-inset), 0 1px 0 rgb(255 255 255 / 0.5);
+  box-shadow:
+    var(--shadow-inset),
+    0 1px 0 rgb(255 255 255 / 0.5);
 }
 
 .spine {
@@ -183,7 +187,10 @@
   border-radius: 2px;
   background: var(--spine-bg);
   color: var(--spine-ink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 -2px 0 rgb(0 0 0 / 0.25), 0 2px 2px rgb(30 20 0 / 0.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -2px 0 rgb(0 0 0 / 0.25),
+    0 2px 2px rgb(30 20 0 / 0.3);
 }
 
 .spine[data-style='paper'] {

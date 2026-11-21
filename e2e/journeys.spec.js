@@ -31,7 +31,10 @@ test('A: Home → Archive → filter → object → save → My Collection', asy
   await expect(page.getByRole('status').filter({ hasText: 'objects found' })).toHaveText('2 objects found')
 
   // Open the Game Boy Logbook and save it.
-  await page.getByRole('link', { name: /Game Boy/ }).first().click()
+  await page
+    .getByRole('link', { name: /Game Boy/ })
+    .first()
+    .click()
   await expect(page.getByRole('heading', { level: 1, name: 'Game Boy (DMG-01)' })).toBeVisible()
   await page.getByRole('button', { name: 'Save to collection' }).filter({ visible: true }).click()
   await expect(page.getByText('Saved. Sign in to see it in your collection.')).toBeVisible()
@@ -50,7 +53,10 @@ test('B: Home → Decision Lab → device → criteria → futures → reset', a
   await page.goto('/')
   await page.getByRole('link', { name: 'Enter the Decision Lab' }).first().click()
   await expect(page).toHaveURL(/\/lab/)
-  const live = page.locator('[role="status"][aria-live="polite"]').filter({ hasText: /Top future|^$/ }).first()
+  const live = page
+    .locator('[role="status"][aria-live="polite"]')
+    .filter({ hasText: /Top future|^$/ })
+    .first()
 
   // Step A: pick the Rio PMP300: its top future is Recover parts.
   await page.getByLabel(/Rio PMP300/).check()

@@ -93,7 +93,14 @@ export function staggerLists(scope) {
         once: true,
         onEnter: (batch) => {
           batch.forEach((item) => pending.delete(item))
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power2.out', clearProps: 'opacity,transform' })
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.04,
+            ease: 'power2.out',
+            clearProps: 'opacity,transform',
+          })
         },
       }),
     )

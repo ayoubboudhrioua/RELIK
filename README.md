@@ -57,6 +57,8 @@ services injectés) qu'il n'en faut pour un projet de cette taille. Vue aurait c
 - **Formulaires dynamiques** : erreurs sous chaque champ, résumé des erreurs qui prend le focus, état
   « chargement » pendant l'appel au serveur, erreurs renvoyées par le serveur affichées au bon endroit.
 - **Données gérées par une API REST** : comptes, sessions et collections sont gardés sur le serveur.
+  L'Archive lit ses objets dans l'API (`GET /api/objects`) : squelette pendant le chargement, écran
+  « NO SIGNAL » avec un bouton « Try again » si le serveur ne répond pas.
   Un objet enregistré sans être connecté attend dans le navigateur et rejoint la collection à la connexion.
 - **Gestion d'état** : `AuthProvider` et `CollectionProvider` (Context + hooks) partagent la session et
   la collection avec toutes les pages.
@@ -104,6 +106,9 @@ En développement, utiliser le port **5173** : le port 3001 ne sert alors que l'
 | `npm start` | Construit le site, puis sert l'API et le site sur le port 3001 |
 | `npm run test` | Tests unitaires et tests de l'API (Vitest) |
 | `npm run test:e2e` | Parcours dans le navigateur (Playwright) |
+| `npm run lint` | Vérifie le code avec ESLint (`eslint.config.js`) |
+| `npm run format` | Met tout le code en forme avec Prettier (`npm run format:check` vérifie seulement) |
+| `npm run images` | Compresse les photos de `public/images` et met à jour leurs dimensions (`tools/optimise-images.mjs`) |
 
 Pour repartir d'une base vide, supprimer `server/data/db.json` (le fichier est recréé au démarrage, avec
 le compte de démonstration).
@@ -175,10 +180,11 @@ src/
   content/         tous les textes de l'interface (en.js)
   data/            données de démonstration, crédits, recherche de l'archive
   lab/             modèle du Decision Lab (testé)
-  services/        appels à l'API (api.js, auth.js, collection.js), validation
+  services/        appels à l'API (api.js, auth.js, collection.js, objects.js), validation
   hooks/           hooks React partagés (useAuth, useCollection, useForm…)
   styles/          variables de la charte graphique et styles globaux
 e2e/               tests Playwright
+tools/             optimise-images.mjs (npm run images)
 docs/              ARCHITECTURE.md, DESIGN.md, PRODUCT.md
 public/            polices, images, favicon
 ```

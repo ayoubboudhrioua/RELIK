@@ -13,8 +13,9 @@ import { ArchiveIndex } from './ArchiveIndex.jsx'
 import { QuickLook } from './QuickLook.jsx'
 import { usePageTitle } from '../../hooks/usePageTitle.js'
 import { useReducedMotion } from '../../hooks/useReducedMotion.js'
+import { useArchive } from '../../hooks/useArchive.js'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
-import { objects, categories, periods, featuredSelection } from '../../data/objects.js'
+import { categories, periods, featuredSelection } from '../../data/objects.js'
 import {
   filterObjects,
   countByCategory,
@@ -25,15 +26,18 @@ import {
 import { en } from '../../content/en.js'
 import { format, countText } from '../../content/format.js'
 import styles from './Archive.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 gsap.registerPlugin(Flip)
 
 const t = en.archive
 const periodIds = periods.map((p) => p.id)
-let firstVisit = true // the skeleton only shows on the first visit in a session
 
 // The Archive: a card-catalogue terminal. All settings live in the address bar,
 // so a search can be bookmarked or shared and the back button works.
+// The objects come from the RELIK API (GET /api/objects, see useArchive): a
+// skeleton shows while they load, and a "no signal" screen if the server
+// does not answer.
 export function Archive() {
   usePageTitle(t.pageTitle)
   const reducedMotion = useReducedMotion()
@@ -43,7 +47,8 @@ export function Archive() {
   // instantly; an effect mirrors them into the address bar.
   const [settings, setSettings] = useState(() => readSettings(params, categories, periodIds))
 
-  const [loading, setLoading] = useState(firstVisit)
+  const { objects, status, error, retry } = useArchive()
+  const loading = status === 'loading'
   const [sheetOpen, setSheetOpen] = useState(false)
   const [lookAt, setLookAt] = useState(null)
   const [announcement, setAnnouncement] = useState('')
@@ -66,26 +71,21 @@ export function Archive() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [address])
 
-  const results = useMemo(() => filterObjects(objects, settings), [settings])
-  const counts = useMemo(() => countByCategory(objects, { ...settings, categories: [] }, categories), [settings])
+  const results = useMemo(() => filterObjects(objects, settings), [objects, settings])
+  const counts = useMemo(
+    () => countByCategory(objects, { ...settings, categories: [] }, categories),
+    [objects, settings],
+  )
   const filtering = hasActiveFilters(settings)
   const activeCount = settings.categories.length + (settings.period ? 1 : 0)
 
-  // A short skeleton on the first visit, as if the catalogue were loading.
+  // Announce the result count politely, after the visitor stops typing
+  // (and only once the catalogue is here, so nobody hears "0 objects").
   useEffect(() => {
-    if (!loading) return
-    const timer = setTimeout(() => {
-      setLoading(false)
-      firstVisit = false
-    }, reducedMotion ? 0 : 450)
-    return () => clearTimeout(timer)
-  }, [loading, reducedMotion])
-
-  // Announce the result count politely, after the visitor stops typing.
-  useEffect(() => {
+    if (status !== 'ready') return
     const timer = setTimeout(() => setAnnouncement(countText(t.resultsAnnounce, results.length)), 600)
     return () => clearTimeout(timer)
-  }, [results.length])
+  }, [results.length, status])
 
   function update(partial) {
     setSettings((current) => ({ ...current, ...partial }))
@@ -146,7 +146,9 @@ export function Archive() {
             <form role="search" className={styles.search} onSubmit={(event) => event.preventDefault()}>
               <label htmlFor="archive-search" className={styles.searchLabel}>
                 {t.searchPrompt}
-                <span className={styles.caret} aria-hidden="true">_</span>
+                <span className={styles.caret} aria-hidden="true">
+                  _
+                </span>
               </label>
               <input
                 id="archive-search"
@@ -183,7 +185,9 @@ export function Archive() {
             aria-haspopup="dialog"
           >
             {t.filtersButton}
-            {activeCount > 0 && <span className={styles.activeCount}> ({format(t.activeCount, { count: activeCount })})</span>}
+            {activeCount > 0 && (
+              <span className={styles.activeCount}> ({format(t.activeCount, { count: activeCount })})</span>
+            )}
           </TransportKey>
           {filtering && (
             <button type="button" className={styles.clear} onClick={clearFilters}>
@@ -220,6 +224,7 @@ export function Archive() {
           <figure className={styles.featuredFigure}>
             <img
               src={`/images/${featuredSelection.photo}`}
+              {...imageSize(featuredSelection.photo)}
               alt={featuredSelection.photoAlt}
               loading="lazy"
               className={styles.featuredPhoto}
@@ -233,7 +238,13 @@ export function Archive() {
             <ul role="list" className={styles.featuredList}>
               {featuredSelection.objects.map((object) => (
                 <li key={object.id}>
-                  <SpecimenBay object={object} to={`/objects/${object.id}`} tone="graphite" size="s" showStory={false} />
+                  <SpecimenBay
+                    object={object}
+                    to={`/objects/${object.id}`}
+                    tone="graphite"
+                    size="s"
+                    showStory={false}
+                  />
                 </li>
               ))}
             </ul>
@@ -257,20 +268,33 @@ export function Archive() {
         </div>
 
         {loading ? (
-          <ul role="list" className={styles.gallery}>
+          <ul role="list" className={styles.gallery} aria-label={t.loadingCatalogue}>
             {Array.from({ length: 6 }, (_, i) => (
               <li key={i}>
-                <SpecimenBay object={objects[0]} state="loading" size="s" />
+                <SpecimenBay object={null} state="loading" size="s" />
               </li>
             ))}
           </ul>
+        ) : status === 'error' ? (
+          <div className={styles.empty} role="alert">
+            <p className={styles.emptyTitle}>{t.loadErrorTitle}</p>
+            <p className={styles.emptyText}>{error === 'network' ? t.loadErrorText.network : t.loadErrorText.other}</p>
+            <TransportKey variant="signal" icon="play" onClick={retry}>
+              {t.retry}
+            </TransportKey>
+          </div>
         ) : results.length === 0 ? (
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t.emptyTitle}</p>
             <p className={styles.emptyText}>{t.emptyText}</p>
             <div className={styles.suggestions}>
               {t.emptySuggestions.map((word) => (
-                <TransportKey key={word} size="sm" icon="search" onClick={() => update({ q: word, categories: [], period: '' })}>
+                <TransportKey
+                  key={word}
+                  size="sm"
+                  icon="search"
+                  onClick={() => update({ q: word, categories: [], period: '' })}
+                >
                   {word}
                 </TransportKey>
               ))}

@@ -7,7 +7,9 @@ export function sendError(res, status, code, fields = {}) {
 }
 
 export function normaliseEmail(email) {
-  return String(email ?? '').trim().toLowerCase()
+  return String(email ?? '')
+    .trim()
+    .toLowerCase()
 }
 
 // Reads the token from "Authorization: Bearer <token>".

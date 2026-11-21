@@ -26,11 +26,7 @@ export function CrtEffectsProvider({ children }) {
     writeStorage(STORAGE_KEY, next ? 'on' : 'off')
   }
 
-  return (
-    <CrtContext.Provider value={{ crtOn, setCrtOn: changeCrt }}>
-      {children}
-    </CrtContext.Provider>
-  )
+  return <CrtContext.Provider value={{ crtOn, setCrtOn: changeCrt }}>{children}</CrtContext.Provider>
 }
 
 export function useCrtEffects() {

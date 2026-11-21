@@ -14,7 +14,8 @@ export function NotFound() {
       <Panel tone="graphite" title={t.title} titleAs="h1" titleId="page-title">
         <Screen className={styles.screen} label={t.title}>
           <ScreenLine>
-            &gt; 404<Cursor />
+            &gt; 404
+            <Cursor />
           </ScreenLine>
         </Screen>
         <p className={styles.text}>{t.text}</p>

@@ -16,7 +16,9 @@ export function TapeCounter({ value, digits = 4, label, size = 'md', className =
   const ref = useRef(null)
   const inView = useSeenOnce(ref)
   const safe = Math.max(0, Math.floor(Number(value) || 0))
-  const text = String(inView ? safe : 0).padStart(digits, '0').slice(-digits)
+  const text = String(inView ? safe : 0)
+    .padStart(digits, '0')
+    .slice(-digits)
 
   return (
     <span ref={ref} className={`${styles.counter} ${styles[size] ?? ''} ${className}`}>
@@ -38,9 +40,7 @@ export function TapeCounter({ value, digits = 4, label, size = 'md', className =
           {label}
         </span>
       )}
-      <span className="visually-hidden">
-        {label ? `${label}: ${safe}` : safe}
-      </span>
+      <span className="visually-hidden">{label ? `${label}: ${safe}` : safe}</span>
     </span>
   )
 }

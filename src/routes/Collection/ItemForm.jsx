@@ -82,7 +82,12 @@ export function ItemForm({ item, onSave, onCancel }) {
         </div>
       </fieldset>
 
-      <Field id={ids.condition} label={t.fields.condition} hint={t.fields.conditionHint} {...form.fieldProps('condition')} />
+      <Field
+        id={ids.condition}
+        label={t.fields.condition}
+        hint={t.fields.conditionHint}
+        {...form.fieldProps('condition')}
+      />
       <Field
         id={ids.story}
         as="textarea"

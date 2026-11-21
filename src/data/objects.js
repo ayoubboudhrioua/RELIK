@@ -14,12 +14,18 @@ export function periodOf(object) {
   return match ? match.id : null
 }
 
-export const objects = seed.objects.map((object) => ({
-  ...object,
-  period: periodOf(object),
-  alt: en.objectAlt[object.image] ?? object.name,
-  altImageAlt: object.altImage ? en.objectAlt[object.altImage] : undefined,
-}))
+// Adds what the interface needs to an object, whether it comes from the seed
+// file (Home, Lab) or from the API (Archive): period, alt text, photo size.
+export function prepareObject(object) {
+  return {
+    ...object,
+    period: object.period ?? periodOf(object),
+    alt: en.objectAlt[object.image] ?? object.name,
+    altImageAlt: object.altImage ? en.objectAlt[object.altImage] : undefined,
+  }
+}
+
+export const objects = seed.objects.map(prepareObject)
 
 const byId = new Map(objects.map((object) => [object.id, object]))
 

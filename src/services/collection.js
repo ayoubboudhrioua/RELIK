@@ -58,7 +58,10 @@ export async function saveObject(email, objectId) {
 
 export async function unsaveObject(email, objectId) {
   if (!email) {
-    writeStorage(GUEST_KEY, getGuestSaves().filter((id) => id !== objectId))
+    writeStorage(
+      GUEST_KEY,
+      getGuestSaves().filter((id) => id !== objectId),
+    )
     return
   }
   await request(`/collection/objects/${encodeURIComponent(objectId)}`, { method: 'DELETE' })

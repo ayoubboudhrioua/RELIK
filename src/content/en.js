@@ -174,7 +174,23 @@ export const en = {
     emptyTitle: 'Nothing on file matches',
     emptyText: 'Try a shorter word, another category, or one of these:',
     emptySuggestions: ['Walkman', 'Floppy', 'Camera', 'Nokia'],
-    indexHeaders: { photo: 'Photo', accession: 'Accession', name: 'Object', maker: 'Maker', year: 'Year', category: 'Category', look: 'Quick look' },
+    // Shown when the catalogue cannot be read from the RELIK server.
+    loadErrorTitle: 'NO SIGNAL: the catalogue did not load.',
+    loadErrorText: {
+      network: 'The RELIK server is not answering. Start it with npm run dev:all, then try again.',
+      other: 'The server could not send the catalogue. Try again in a moment.',
+    },
+    retry: 'Try again',
+    loadingCatalogue: 'Loading the catalogue…',
+    indexHeaders: {
+      photo: 'Photo',
+      accession: 'Accession',
+      name: 'Object',
+      maker: 'Maker',
+      year: 'Year',
+      category: 'Category',
+      look: 'Quick look',
+    },
     indexCaption: { one: 'Index of the archive, {count} object', other: 'Index of the archive, {count} objects' },
     quickLookFor: 'Quick look: {name}',
     filtersTitle: 'Filters',
@@ -208,7 +224,8 @@ export const en = {
     contents: 'Contents',
     nextTitle: 'What could happen to it?',
     nextText: 'Try its futures in the Decision Lab: repair, reuse, donation, preservation, parts or recycling.',
-    nextTextNoPreset: 'The Decision Lab compares six possible futures for an old device. Start from the closest example and set the faders to match yours.',
+    nextTextNoPreset:
+      'The Decision Lab compares six possible futures for an old device. Start from the closest example and set the faders to match yours.',
     openLab: 'Open the Decision Lab',
     story: 'On file',
     backToArchive: 'Back to the Archive',
@@ -219,7 +236,8 @@ export const en = {
     removedToast: 'Removed from your collection.',
     notFoundTitle: 'No object with that accession',
     notFoundText: 'It may have been moved. Search the archive instead.',
-    partialNote: 'This Logbook shows what the archive has so far. Only the Walkman TPS-L2 has a complete sample Logbook.',
+    partialNote:
+      'This Logbook shows what the archive has so far. Only the Walkman TPS-L2 has a complete sample Logbook.',
     maker: 'Maker',
     year: 'Year',
     category: 'Category',
@@ -321,7 +339,8 @@ export const en = {
     saveNew: 'Add to collection',
     saveEdit: 'Save changes',
     clearSearch: 'Clear search',
-    noStorage: 'This browser is not letting RELIK keep data (private mode or blocked storage). You will be signed out when you close the tab.',
+    noStorage:
+      'This browser is not letting RELIK keep data (private mode or blocked storage). You will be signed out when you close the tab.',
     signInNext: 'Sign in',
     rackLabel: 'Your objects',
     fields: {
@@ -400,7 +419,8 @@ export const en = {
       emailInvalid: 'Enter an email address like name@example.com.',
       passwordRequired: 'Enter your password.',
       passwordShort: 'Use at least 8 characters.',
-      wrongCredentials: 'That email and password do not match an account. Check them, create an account, or use the demo account.',
+      wrongCredentials:
+        'That email and password do not match an account. Check them, create an account, or use the demo account.',
       emailTaken: 'An account with this email already exists. Sign in instead.',
       network: 'The RELIK server is not answering. Start it with npm run dev:all, then try again.',
       serverError: 'Something went wrong on the server. Try again.',
@@ -411,7 +431,8 @@ export const en = {
   credits: {
     pageTitle: 'Photo credits',
     title: 'Photo credits',
-    intro: 'Every photograph on RELIK comes from Wikimedia Commons. Backgrounds were removed from the object photographs; CC BY-SA files stay under CC BY-SA.',
+    intro:
+      'Every photograph on RELIK comes from Wikimedia Commons. Backgrounds were removed from the object photographs; CC BY-SA files stay under CC BY-SA.',
     headers: { photo: 'Photograph', subject: 'Subject', author: 'Author', licence: 'Licence', source: 'Source' },
     viewSource: 'View on Wikimedia Commons',
   },
@@ -425,30 +446,44 @@ export const en = {
 
   // Alt text for every photograph, keyed by image path.
   objectAlt: {
-    'objects/walkman.webp': 'Sony Walkman TPS-L2 seen from the front: a blue and brushed-silver cassette player with an orange Hotline button, two headphone jacks and a window onto the tape.',
-    'objects/walkman-side.webp': 'Sony Walkman TPS-L2 lying on its side, showing the blue body, the silver controls and the orange Hotline button.',
-    'objects/mac-classic.webp': 'Apple Macintosh Classic: a beige all-in-one computer with a small black-and-white screen, its keyboard and a one-button mouse.',
-    'objects/gameboy.webp': 'Nintendo Game Boy DMG-01: a grey handheld console with a green-tinted screen, a cross-shaped pad and two magenta buttons.',
-    'objects/mavica.webp': 'Sony Digital Mavica MVC-FD85: a black and silver digital camera with a large round lens and printed labels about its storage.',
+    'objects/walkman.webp':
+      'Sony Walkman TPS-L2 seen from the front: a blue and brushed-silver cassette player with an orange Hotline button, two headphone jacks and a window onto the tape.',
+    'objects/walkman-side.webp':
+      'Sony Walkman TPS-L2 lying on its side, showing the blue body, the silver controls and the orange Hotline button.',
+    'objects/mac-classic.webp':
+      'Apple Macintosh Classic: a beige all-in-one computer with a small black-and-white screen, its keyboard and a one-button mouse.',
+    'objects/gameboy.webp':
+      'Nintendo Game Boy DMG-01: a grey handheld console with a green-tinted screen, a cross-shaped pad and two magenta buttons.',
+    'objects/mavica.webp':
+      'Sony Digital Mavica MVC-FD85: a black and silver digital camera with a large round lens and printed labels about its storage.',
     'objects/qv10.webp': 'Casio QV-10: a compact silver digital camera with a lens unit that swivels at one end.',
     'objects/polaroid-sx70.webp': 'Polaroid SX-70 Land Camera unfolded: brushed chrome with tan leather panels.',
     'objects/handycam.webp': 'Sony Handycam Vision: a black Video8 camcorder with printed feature badges on its side.',
-    'objects/vhs.webp': 'A black VHS videocassette seen from the front, with its two tape reels visible through the windows.',
+    'objects/vhs.webp':
+      'A black VHS videocassette seen from the front, with its two tape reels visible through the windows.',
     'objects/floppy-disk.webp': 'A black 3.5-inch floppy disk, a Samsung MF-2HD, with a blank white label area.',
     'objects/cassette.webp': 'A clear TDK D90 audio cassette with its two reels and the brown tape visible inside.',
-    'objects/minidisc.webp': 'A red Sony MiniDisc in its square plastic shell, printed with the words shock absorbing mechanism.',
+    'objects/minidisc.webp':
+      'A red Sony MiniDisc in its square plastic shell, printed with the words shock absorbing mechanism.',
     'objects/rio.webp': 'Diamond Rio PMP300: a dark grey MP3 player with a small LCD screen and a round control pad.',
-    'objects/discman.webp': 'Sony Discman D-50 with its lid open, the compact disc inside a body barely larger than the disc.',
-    'objects/c64.webp': 'Commodore 64: a beige home computer built into its keyboard, with brown keys and grey function keys.',
-    'objects/atari-2600.webp': 'Atari 2600: a black console with a wood-grain front and four switches, with a joystick beside it.',
+    'objects/discman.webp':
+      'Sony Discman D-50 with its lid open, the compact disc inside a body barely larger than the disc.',
+    'objects/c64.webp':
+      'Commodore 64: a beige home computer built into its keyboard, with brown keys and grey function keys.',
+    'objects/atari-2600.webp':
+      'Atari 2600: a black console with a wood-grain front and four switches, with a joystick beside it.',
     'objects/minitel.webp': 'Minitel 1: a beige terminal with a small screen above a fold-down keyboard.',
-    'objects/nokia-3310.webp': 'Nokia 3310: a dark blue mobile phone with a small monochrome screen and a rounded keypad.',
+    'objects/nokia-3310.webp':
+      'Nokia 3310: a dark blue mobile phone with a small monochrome screen and a rounded keypad.',
     'objects/pager.webp': 'Motorola LX2 plus pager: a small black device with a wide screen and four buttons.',
-    'photographs/walkman-teardown.webp': 'Inside a 1979 Walkman TPS-L2 during a teardown: the circuit board, the two green headphone jacks and the orange Hotline button.',
+    'photographs/walkman-teardown.webp':
+      'Inside a 1979 Walkman TPS-L2 during a teardown: the circuit board, the two green headphone jacks and the orange Hotline button.',
     'photographs/minitels-installation.webp': 'Several Minitel terminals in a dark room, their screens glowing white.',
-    'photographs/mac-museum.webp': 'A Macintosh Classic on display in a museum, lit in pink and blue, with its keyboard and mouse.',
+    'photographs/mac-museum.webp':
+      'A Macintosh Classic on display in a museum, lit in pink and blue, with its keyboard and mouse.',
     'photographs/cd-stack.webp': 'Compact discs stacked on spindles, seen from the side as rows of silver edges.',
-    'photographs/floppy-shutter.webp': 'Close-up of a 3.5-inch floppy disk with its metal shutter and an Imation label.',
+    'photographs/floppy-shutter.webp':
+      'Close-up of a 3.5-inch floppy disk with its metal shutter and an Imation label.',
     'photographs/discman-open.webp': 'A Sony Discman D-50 with its lid open, on a green surface.',
   },
 
@@ -511,7 +546,8 @@ export const en = {
         { label: 'Recycle', fit: 'Unlikely', lit: 2, rank: 6 },
       ],
       signedInUser: { name: 'Amine' },
-      signedOutNote: 'The header at the top of this page is the signed-out state. Below, the signed-in state (simulated).',
+      signedOutNote:
+        'The header at the top of this page is the signed-out state. Below, the signed-in state (simulated).',
       putty: 'On putty',
       dark: 'On graphite',
       raised: 'Raised',

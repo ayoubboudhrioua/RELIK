@@ -19,11 +19,20 @@
   border-radius: var(--radius-case);
   background: var(--putty);
   color: var(--ink);
-  box-shadow: var(--shadow-raised), 0 0 0 1px rgb(0 0 0 / 0.6), 0 24px 40px -20px rgb(0 0 0 / 0.7);
+  box-shadow:
+    var(--shadow-raised),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 24px 40px -20px rgb(0 0 0 / 0.7);
 }
 
-.screwL { top: 12px; left: 12px; }
-.screwR { top: 12px; right: 12px; }
+.screwL {
+  top: 12px;
+  left: 12px;
+}
+.screwR {
+  top: 12px;
+  right: 12px;
+}
 
 .panelHead {
   display: grid;

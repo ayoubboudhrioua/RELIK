@@ -41,7 +41,9 @@ export function createApp(db, { serveSite = false } = {}) {
   }
 
   // Broken JSON in a request body, or any unexpected error.
-  app.use((error, req, res, next) => {
+  // Express only treats a handler with four parameters as an error handler,
+  // so _next stays even though it is not used.
+  app.use((error, req, res, _next) => {
     if (error.type === 'entity.parse.failed') return sendError(res, 400, 'badRequest')
     console.error(error)
     sendError(res, 500, 'serverError')

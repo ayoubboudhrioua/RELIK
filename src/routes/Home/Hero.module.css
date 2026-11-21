@@ -27,11 +27,9 @@
   gap: var(--space-5) var(--space-7);
 }
 
-.tv{
+.tv {
   grid-area: tv;
 }
-
-
 
 /* ---- Headline: stamped on the faceplate, never inside the screen ---- */
 .headline {

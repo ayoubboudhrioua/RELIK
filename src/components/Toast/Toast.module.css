@@ -21,7 +21,10 @@
   background: var(--panel);
   color: var(--paper-on-dark);
   font-weight: 500;
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000, 0 12px 28px -8px rgb(0 0 0 / 0.5);
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000,
+    0 12px 28px -8px rgb(0 0 0 / 0.5);
   animation: rise var(--dur-state) var(--ease-out);
 }
 

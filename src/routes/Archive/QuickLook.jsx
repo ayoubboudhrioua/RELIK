@@ -6,6 +6,7 @@ import { useToast } from '../../components/Toast/Toast.jsx'
 import { useAuth } from '../../hooks/useAuth.jsx'
 import { en } from '../../content/en.js'
 import styles from './QuickLook.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.archive
 
@@ -37,7 +38,7 @@ export function QuickLook({ object, onClose }) {
     <Dialog open onClose={onClose} title={object.name} size="lg">
       <div className={styles.layout}>
         <div className={styles.well}>
-          <img src={`/images/${object.image}`} alt={object.alt} className={styles.photo} />
+          <img src={`/images/${object.image}`} {...imageSize(object.image)} alt={object.alt} className={styles.photo} />
         </div>
         <div className={styles.facts}>
           <DymoLabel>{object.accession}</DymoLabel>

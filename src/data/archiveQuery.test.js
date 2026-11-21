@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { objects, categories, periods } from './objects.js'
-import { filterObjects, countByCategory, readSettings, writeSettings, hasActiveFilters, normalise } from './archiveQuery.js'
+import {
+  filterObjects,
+  countByCategory,
+  readSettings,
+  writeSettings,
+  hasActiveFilters,
+  normalise,
+} from './archiveQuery.js'
 
 const periodIds = periods.map((p) => p.id)
 

@@ -41,7 +41,9 @@
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-case);
   background: var(--panel);
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000;
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000;
 }
 
 .reels {
@@ -204,10 +206,10 @@
   padding: var(--space-6);
   overflow: hidden;
   border-radius: var(--radius-plate);
-  background:
-    radial-gradient(ellipse 60% 70% at 50% -10%, rgb(255 236 200 / 0.14), transparent 70%),
-    #121315;
-  box-shadow: var(--shadow-inset-dark), 0 0 0 1px #000;
+  background: radial-gradient(ellipse 60% 70% at 50% -10%, rgb(255 236 200 / 0.14), transparent 70%), #121315;
+  box-shadow:
+    var(--shadow-inset-dark),
+    0 0 0 1px #000;
 }
 
 .cutout {
@@ -405,6 +407,4 @@
   .window {
     height: 280px;
   }
-
 }
-

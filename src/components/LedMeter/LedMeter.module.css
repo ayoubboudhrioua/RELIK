@@ -126,5 +126,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .segment { transition: none; }
+  .segment {
+    transition: none;
+  }
 }

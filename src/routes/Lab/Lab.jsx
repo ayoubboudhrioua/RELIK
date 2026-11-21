@@ -60,7 +60,11 @@ export function Lab() {
     const next = { ...values, [input.id]: value }
     setValues(next)
     setAnnouncement(
-      format(t.announce, { label: input.label, word: input.words[value - 1], ...topWords(rankFutures(next, priority)) }),
+      format(t.announce, {
+        label: input.label,
+        word: input.words[value - 1],
+        ...topWords(rankFutures(next, priority)),
+      }),
     )
   }
 
@@ -205,12 +209,7 @@ export function Lab() {
           <TransportKey icon="rewind" disabled={step === 0} onClick={() => goToStep(step - 1)}>
             {t.back}
           </TransportKey>
-          <TransportKey
-            variant="signal"
-            icon="forward"
-            disabled={step === 3}
-            onClick={() => goToStep(step + 1)}
-          >
+          <TransportKey variant="signal" icon="forward" disabled={step === 3} onClick={() => goToStep(step + 1)}>
             {t.next}
           </TransportKey>
         </nav>

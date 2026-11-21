@@ -27,19 +27,17 @@ export function LedMeter({
   const bar = (
     <span className={styles.segments} aria-hidden="true">
       {segments.map((on, i) => (
-        <span
-          key={i}
-          className={styles.segment}
-          data-on={on || undefined}
-          style={{ '--i': i }}
-        />
+        <span key={i} className={styles.segment} data-on={on || undefined} style={{ '--i': i }} />
       ))}
     </span>
   )
 
   if (decorative) {
     return (
-      <span className={`${styles.meter} ${styles[orientation] ?? ''} ${styles.decorative} ${className}`} aria-hidden="true">
+      <span
+        className={`${styles.meter} ${styles[orientation] ?? ''} ${styles.decorative} ${className}`}
+        aria-hidden="true"
+      >
         {bar}
       </span>
     )

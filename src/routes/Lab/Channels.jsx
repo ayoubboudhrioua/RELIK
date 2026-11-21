@@ -3,6 +3,7 @@ import { FUTURES } from '../../lab/model.js'
 import { labOutcomes } from '../../data/objects.js'
 import { en } from '../../content/en.js'
 import styles from './Lab.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 // The patch bay is drawn on a fixed grid of 7 equal columns (100 units each):
 // column 0 holds the device's Out jack, columns 1–6 the six channels.
@@ -77,7 +78,7 @@ export function Channels({ ranked, device, compact }) {
       ))}
 
       <div className={styles.outModule}>
-        <img src={`/images/${device.image}`} alt="" className={styles.outThumb} />
+        <img src={`/images/${device.image}`} {...imageSize(device.image)} alt="" className={styles.outThumb} />
         <span className={styles.outLabel}>{en.lab.outJack}</span>
       </div>
 

@@ -10,9 +10,16 @@
 .bars {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,
-    #d8d2c4 0 14.28%, #e8c547 0 28.57%, #6fd3c4 0 42.85%, #6fbf5a 0 57.14%,
-    #b65aa8 0 71.42%, #d9573a 0 85.71%, #3f5fb8 0);
+  background: linear-gradient(
+    90deg,
+    #d8d2c4 0 14.28%,
+    #e8c547 0 28.57%,
+    #6fd3c4 0 42.85%,
+    #6fbf5a 0 57.14%,
+    #b65aa8 0 71.42%,
+    #d9573a 0 85.71%,
+    #3f5fb8 0
+  );
   filter: grayscale(1) contrast(1.1) brightness(0.85);
   animation: jitter 2.8s steps(1) infinite;
 }
@@ -26,13 +33,16 @@
   bottom: 0;
   height: 16%;
   filter: grayscale(1);
-  background: linear-gradient(90deg,
-    #3f5fb8 0 14.28%, #141414 0 28.57%, #b65aa8 0 42.85%, #141414 0 57.14%,
-    #6fd3c4 0 71.42%, #141414 0 85.71%, #d8d2c4 0);
-
-
-
-
+  background: linear-gradient(
+    90deg,
+    #3f5fb8 0 14.28%,
+    #141414 0 28.57%,
+    #b65aa8 0 42.85%,
+    #141414 0 57.14%,
+    #6fd3c4 0 71.42%,
+    #141414 0 85.71%,
+    #d8d2c4 0
+  );
 }
 
 .noise {
@@ -68,29 +78,57 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
-  text-shadow: 2px 0 rgb(255 255 255 / 0.45), -2px 0 rgb(0 0 0 / 0.8);
+  text-shadow:
+    2px 0 rgb(255 255 255 / 0.45),
+    -2px 0 rgb(0 0 0 / 0.8);
   animation: jitter 2.8s steps(1) infinite reverse;
 }
 
 @keyframes tune-in {
-  0%   { transform: scaleY(0.02); filter: brightness(3); }
-  40%  { transform: scaleY(1); filter: brightness(1.6); }
-  100% { transform: scaleY(1); filter: brightness(1); }
+  0% {
+    transform: scaleY(0.02);
+    filter: brightness(3);
+  }
+  40% {
+    transform: scaleY(1);
+    filter: brightness(1.6);
+  }
+  100% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
 }
 
 /* Mostly still, with a few short sideways jumps. */
 @keyframes jitter {
-  0%, 100% { translate: 0 0; }
-  62%      { translate: -5px 0; }
-  64%      { translate: 4px 0; }
-  66%      { translate: 0 0; }
-  88%      { translate: 2px 1px; }
-  89%      { translate: 0 0; }
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  62% {
+    translate: -5px 0;
+  }
+  64% {
+    translate: 4px 0;
+  }
+  66% {
+    translate: 0 0;
+  }
+  88% {
+    translate: 2px 1px;
+  }
+  89% {
+    translate: 0 0;
+  }
 }
 
 @keyframes roll {
-  from { translate: 0 -100%; }
-  to   { translate: 0 600%; }
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 600%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

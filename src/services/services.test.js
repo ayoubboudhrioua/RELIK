@@ -4,7 +4,16 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createDb } from '../../server/db.js'
 import { createApp } from '../../server/app.js'
 import { setApiBase } from './api.js'
-import { register, signIn, signOut, getSession, checkSession, requestPasswordReset, AuthError, DEMO_ACCOUNT } from './auth.js'
+import {
+  register,
+  signIn,
+  signOut,
+  getSession,
+  checkSession,
+  requestPasswordReset,
+  AuthError,
+  DEMO_ACCOUNT,
+} from './auth.js'
 import {
   listItems,
   addItem,
@@ -18,6 +27,7 @@ import {
 } from './collection.js'
 import { validateItem, validateRegister, isEmail } from './validation.js'
 import { readStorage, writeStorage } from './storage.js'
+import { listObjects, cachedObjects, clearObjectsCache } from './objects.js'
 
 let db
 let server
@@ -196,5 +206,29 @@ describe('collection', () => {
     await signOut()
     await register({ name: 'Riley', email: 'riley@example.com', password: 'cassette79' })
     expect(await listItems('riley@example.com')).toEqual([])
+  })
+})
+
+describe('archive objects', () => {
+  beforeEach(() => clearObjectsCache())
+
+  it('reads the archive from the API, ready for the interface', async () => {
+    const list = await listObjects()
+    expect(list.length).toBeGreaterThan(10)
+    const walkman = list.find((object) => object.id === 'walkman-tps-l2')
+    expect(walkman.period).toBe('70s')
+    expect(walkman.alt).toBeTruthy()
+  })
+
+  it('keeps the list for the rest of the visit', async () => {
+    expect(cachedObjects()).toBeNull()
+    const first = await listObjects()
+    setApiBase('http://localhost:1/api') // the server "goes away"
+    expect(await listObjects()).toBe(first)
+  })
+
+  it('reports a server that is not running', async () => {
+    setApiBase('http://localhost:1/api')
+    await expect(listObjects()).rejects.toMatchObject({ code: 'network' })
   })
 })

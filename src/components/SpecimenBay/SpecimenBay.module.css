@@ -7,9 +7,15 @@
   color: var(--text);
 }
 
-.s { --bay-h: 200px; }
-.m { --bay-h: 260px; }
-.l { --bay-h: 380px; }
+.s {
+  --bay-h: 200px;
+}
+.m {
+  --bay-h: 260px;
+}
+.l {
+  --bay-h: 380px;
+}
 
 .graphite {
   --bay-bg: var(--sunken-dark);
@@ -79,7 +85,9 @@
   background: rgb(30 22 8 / 0.42);
   filter: blur(8px);
   transform: translateX(-50%) scale(1);
-  transition: transform var(--dur-reveal) var(--ease-out), opacity var(--dur-reveal) var(--ease-out);
+  transition:
+    transform var(--dur-reveal) var(--ease-out),
+    opacity var(--dur-reveal) var(--ease-out);
 }
 
 .graphite .floor {
@@ -246,12 +254,18 @@
 }
 
 @keyframes pulse {
-  50% { opacity: 0.45; }
+  50% {
+    opacity: 0.45;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .photo,
-  .floor { transition: none; }
+  .floor {
+    transition: none;
+  }
   .skeletonObject,
-  .skeletonLine { animation: none; }
+  .skeletonLine {
+    animation: none;
+  }
 }

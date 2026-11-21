@@ -6,9 +6,7 @@ const QUERY = '(prefers-reduced-motion: reduce)'
 // Every animation in RELIK checks this hook before it runs.
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia(QUERY).matches
-      : false,
+    typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(QUERY).matches : false,
   )
 
   useEffect(() => {

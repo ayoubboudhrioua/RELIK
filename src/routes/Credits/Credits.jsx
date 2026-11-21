@@ -2,6 +2,7 @@ import { usePageTitle } from '../../hooks/usePageTitle.js'
 import { photoCredits } from '../../data/credits.js'
 import { en } from '../../content/en.js'
 import styles from './Credits.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.credits
 
@@ -33,7 +34,12 @@ export function Credits() {
               <tr key={credit.file}>
                 <td data-label={h.photo}>
                   <span className={styles.thumb}>
-                    <img src={`/images/${credit.file}`} alt={en.objectAlt[credit.file]} loading="lazy" />
+                    <img
+                      src={`/images/${credit.file}`}
+                      {...imageSize(credit.file)}
+                      alt={en.objectAlt[credit.file]}
+                      loading="lazy"
+                    />
                   </span>
                 </td>
                 <th scope="row" data-label={h.subject}>
@@ -50,7 +56,12 @@ export function Credits() {
                   )}
                 </td>
                 <td data-label={h.source}>
-                  <a href={credit.source} target="_blank" rel="noreferrer" aria-label={`${t.viewSource}: ${credit.subject}`}>
+                  <a
+                    href={credit.source}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${t.viewSource}: ${credit.subject}`}
+                  >
                     {t.viewSource}
                   </a>
                 </td>

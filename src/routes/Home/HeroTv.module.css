@@ -41,10 +41,7 @@
 
 /* The static fills the tube edge to edge, above the command line. */
 .static {
-  margin:
-    calc(-1 * var(--space-4))
-    calc(-1 * var(--space-6))
-    var(--space-2);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)) var(--space-2);
 }
 
 /* ---- Command line: no box, just a prompt ---- */
@@ -55,7 +52,9 @@
   min-height: 48px;
 }
 
-.command:focus-within { box-shadow: 0 2px 0 var(--amber-dim); }
+.command:focus-within {
+  box-shadow: 0 2px 0 var(--amber-dim);
+}
 
 .prompt {
   font-family: var(--font-screen);
@@ -64,7 +63,9 @@
   color: var(--amber);
 }
 
-.command:focus-within .prompt { text-shadow: 0 0 10px var(--amber); }
+.command:focus-within .prompt {
+  text-shadow: 0 0 10px var(--amber);
+}
 
 .input {
   flex: 1;
@@ -80,10 +81,17 @@
 }
 
 .input:focus,
-.input:focus-visible { outline: none; }
+.input:focus-visible {
+  outline: none;
+}
 
-.input::placeholder { color: var(--amber-dim); opacity: 0.6; }
-.input::-webkit-search-cancel-button { display: none; }
+.input::placeholder {
+  color: var(--amber-dim);
+  opacity: 0.6;
+}
+.input::-webkit-search-cancel-button {
+  display: none;
+}
 
 .enter {
   flex: none;
@@ -97,7 +105,9 @@
   cursor: pointer;
 }
 
-.enter:hover { color: var(--amber); }
+.enter:hover {
+  color: var(--amber);
+}
 
 .enter:focus-visible {
   outline: 2px solid var(--amber);
@@ -124,7 +134,10 @@
   text-decoration: none;
 }
 
-.name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 .name:focus-visible {
   outline: 2px solid var(--amber);
@@ -133,11 +146,22 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .photo { animation: channel 360ms var(--ease-out) both; }
+  .photo {
+    animation: channel 360ms var(--ease-out) both;
+  }
 }
 
 @keyframes channel {
-  0%   { opacity: 0; transform: scaleY(0.04); filter: brightness(2.2) blur(2px); }
-  45%  { opacity: 1; transform: scaleY(1); }
-  100% { filter: none; }
+  0% {
+    opacity: 0;
+    transform: scaleY(0.04);
+    filter: brightness(2.2) blur(2px);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    filter: none;
+  }
 }

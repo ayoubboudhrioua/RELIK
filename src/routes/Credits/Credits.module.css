@@ -20,7 +20,9 @@
 .wrap {
   border-radius: var(--radius-plate);
   background: var(--putty-light);
-  box-shadow: 0 0 0 1px rgb(115 107 89 / 0.4), 0 10px 20px -14px rgb(40 30 10 / 0.5);
+  box-shadow:
+    0 0 0 1px rgb(115 107 89 / 0.4),
+    0 10px 20px -14px rgb(40 30 10 / 0.5);
 }
 
 .table {

@@ -68,14 +68,13 @@
 
 /* ---- VCR date and time ---- */
 
-/* The --room-* edges are set by Backdrop.jsx: the visible part of the room. */
+/* The --room-* edges are set by Backdrop.jsx: the visible part of the room.
+   The stamp keeps a fixed box and is moved with `transform` only: moving it
+   with top/left would count as a layout shift (CLS) in Lighthouse. */
 .osd {
   --osd-gap: clamp(1rem, 2.5vw, 2rem);
   position: absolute;
-  top: calc(var(--room-top, 0px) + var(--osd-gap));
-  right: calc(var(--room-right, 0px) + var(--osd-gap));
-  bottom: calc(var(--room-bottom, 0px) + var(--osd-gap));
-  left: calc(var(--room-left, 0px) + var(--osd-gap));
+  inset: var(--osd-gap);
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -86,6 +85,14 @@
   color: var(--amber);
   /* Faint on purpose: a stamp you find, not one that calls you. */
   opacity: var(--osd-strength, 0.2);
+}
+
+.date {
+  transform: translate(var(--room-left, 0px), calc(-1 * var(--room-bottom, 0px)));
+}
+
+.clock {
+  transform: translate(calc(-1 * var(--room-right, 0px)), calc(-1 * var(--room-bottom, 0px)));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { DymoLabel } from '../../components/DymoLabel/DymoLabel.jsx'
 import { en } from '../../content/en.js'
 import styles from './WalkmanStory.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.home.story
 
@@ -40,6 +41,7 @@ export const StoryChapter = memo(function StoryChapter({ chapter, index, active 
             <img
               key={src}
               src={`/images/${src}`}
+              {...imageSize(src)}
               alt={en.objectAlt[src]}
               loading="lazy"
               decoding="async"

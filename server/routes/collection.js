@@ -68,7 +68,10 @@ export function collectionRouter(db) {
     if (hasErrors(fields)) return sendError(res, 400, 'invalid', fields)
 
     const updated = editItem(current, req.body ?? {})
-    setItems(email, items.map((item) => (item.id === current.id ? updated : item)))
+    setItems(
+      email,
+      items.map((item) => (item.id === current.id ? updated : item)),
+    )
     res.json(updated)
   })
 
@@ -77,14 +80,20 @@ export function collectionRouter(db) {
     const email = req.user.email
     const items = itemsOf(email)
     if (!items.some((item) => item.id === req.params.id)) return sendError(res, 404, 'notFound')
-    setItems(email, items.filter((item) => item.id !== req.params.id))
+    setItems(
+      email,
+      items.filter((item) => item.id !== req.params.id),
+    )
     res.status(204).end()
   })
 
   // DELETE /api/collection/objects/:objectId  (the "Saved" button pressed again)
   router.delete('/objects/:objectId', (req, res) => {
     const email = req.user.email
-    setItems(email, itemsOf(email).filter((item) => item.objectId !== req.params.objectId))
+    setItems(
+      email,
+      itemsOf(email).filter((item) => item.objectId !== req.params.objectId),
+    )
     res.status(204).end()
   })
 

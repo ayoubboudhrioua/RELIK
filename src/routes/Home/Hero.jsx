@@ -3,7 +3,7 @@ import { TransportKey } from '../../components/TransportKey/TransportKey.jsx'
 import { TapeCounter } from '../../components/TapeCounter/TapeCounter.jsx'
 import { objects } from '../../data/objects.js'
 import { en } from '../../content/en.js'
-import {HeroTv} from './HeroTv.jsx'
+import { HeroTv } from './HeroTv.jsx'
 import { VuMeters } from './VuMeters.jsx'
 import styles from './Hero.module.css'
 
@@ -12,20 +12,17 @@ const t = en.home.hero
 // The first screen: a graphite archive console the visitor can operate.
 // The terminal boots, settles on its status line, and holds a real archive search.
 export function Hero() {
-
   return (
     <div className={styles.room} data-room="dark">
       <Panel tone="graphite" backdrop className={styles.console} aria-labelledby="hero-title" plate={t.consolePlate}>
         {/* DOM order = reading and focus order on phones: screen, headline,
             actions, then the specimen. The grid puts the bay top-right on desktop. */}
         <div className={styles.grid}>
-
           <h1 id="hero-title" className={styles.headline}>
             <span className={styles.line}>{t.headline[0]}</span>
             <span className={styles.line}>{t.headline[1]}</span>
           </h1>
           <HeroTv className={styles.tv} />
-
 
           <div className={styles.controls}>
             <p className={styles.lead}>{t.lead}</p>
@@ -42,7 +39,6 @@ export function Hero() {
               <VuMeters />
             </div>
           </div>
-
         </div>
       </Panel>
     </div>

@@ -11,9 +11,7 @@
   min-height: 300px;
   padding: var(--space-5);
   border-radius: var(--radius-plate);
-  background:
-    radial-gradient(ellipse 60% 75% at 50% -10%, rgb(255 248 230 / 0.75), transparent 70%),
-    var(--putty-deep);
+  background: radial-gradient(ellipse 60% 75% at 50% -10%, rgb(255 248 230 / 0.75), transparent 70%), var(--putty-deep);
   box-shadow: var(--shadow-inset);
 }
 

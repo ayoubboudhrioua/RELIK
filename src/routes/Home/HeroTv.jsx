@@ -8,6 +8,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion.js'
 import { en } from '../../content/en.js'
 import { NoSignal } from './Nosignal.jsx'
 import styles from './HeroTv.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.home.hero
 const CYCLE_MS = 5000
@@ -77,7 +78,14 @@ export function HeroTv({ className = '' }) {
           <NoSignal className={styles.static} />
         ) : (
           <Link to={`/objects/${object.id}`} className={styles.photoLink} tabIndex={-1} aria-hidden="true">
-            <img key={object.id} className={styles.photo} src={`/images/${object.image}`} alt="" decoding="async" />
+            <img
+              key={object.id}
+              className={styles.photo}
+              src={`/images/${object.image}`}
+              {...imageSize(object.image)}
+              alt=""
+              decoding="async"
+            />
           </Link>
         )}
 

@@ -142,7 +142,9 @@
   padding: var(--space-6) clamp(var(--space-5), 4vw, var(--space-8)) var(--space-8);
   border-radius: var(--radius-plate);
   background: var(--putty-light);
-  box-shadow: 0 0 0 1px rgb(115 107 89 / 0.35), 0 18px 30px -20px rgb(40 30 10 / 0.5);
+  box-shadow:
+    0 0 0 1px rgb(115 107 89 / 0.35),
+    0 18px 30px -20px rgb(40 30 10 / 0.5);
 }
 
 .note {
@@ -463,7 +465,9 @@
   border-radius: var(--radius-case);
   background: var(--graphite);
   color: var(--paper-on-dark);
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000;
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000;
 }
 
 .nextTitle {

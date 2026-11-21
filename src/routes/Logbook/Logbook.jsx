@@ -14,6 +14,7 @@ import { en } from '../../content/en.js'
 import { format } from '../../content/format.js'
 import { LogbookSection } from './LogbookSection.jsx'
 import styles from './Logbook.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.Logbook
 
@@ -63,7 +64,16 @@ function TitleBand({ object }) {
     <section className={styles.band} data-room="dark" aria-labelledby="page-title">
       <Backdrop />
       <div className={styles.bandInner}>
-        <SpecimenBay object={object} tone="graphite" size="l" showStory={false} headingAs="p" priority className={styles.bay} data-parallax="" />
+        <SpecimenBay
+          object={object}
+          tone="graphite"
+          size="l"
+          showStory={false}
+          headingAs="p"
+          priority
+          className={styles.bay}
+          data-parallax=""
+        />
         <div className={styles.identity}>
           <Link to="/archive" className={styles.back}>
             {t.backToArchive}
@@ -105,7 +115,7 @@ function Figure({ src, n, caption, wide = false }) {
   return (
     <figure className={`${styles.figure} ${wide ? styles.figureWide : ''}`}>
       <div className={src.startsWith('photographs/') ? styles.photoPlate : styles.cutoutPlate}>
-        <img src={`/images/${src}`} alt={en.objectAlt[src]} loading="lazy" decoding="async" />
+        <img src={`/images/${src}`} {...imageSize(src)} alt={en.objectAlt[src]} loading="lazy" decoding="async" />
       </div>
       <figcaption className={styles.caption}>
         <span className={styles.fig}>{format(t.fig, { n })}</span> {caption}

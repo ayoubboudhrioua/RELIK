@@ -69,7 +69,7 @@ export function WalkmanStory() {
     } else {
       const chapter = sectionRef.current.querySelector(`[data-chapter="${index}"]`)
       // The static layout keeps its transport bar sticky at the top: leave room for it.
-      const bar = mode === 'static' ? sectionRef.current.querySelector('[data-transport]')?.offsetHeight ?? 0 : 0
+      const bar = mode === 'static' ? (sectionRef.current.querySelector('[data-transport]')?.offsetHeight ?? 0) : 0
       top = chapter.getBoundingClientRect().top + window.scrollY - bar - 16
       setActive(index)
     }
@@ -77,7 +77,8 @@ export function WalkmanStory() {
     else window.scrollTo({ top })
   }
 
-  const modeClass = mode === 'pinned' ? styles.pinned : `${styles.stacked} ${mode === 'stacked' ? styles.barBottom : ''}`
+  const modeClass =
+    mode === 'pinned' ? styles.pinned : `${styles.stacked} ${mode === 'stacked' ? styles.barBottom : ''}`
 
   return (
     <section ref={sectionRef} className={`${styles.room} ${modeClass}`} data-room="dark" aria-labelledby="story-title">
@@ -138,7 +139,16 @@ function Reels({ refs, showPacks }) {
             <circle r="13" className={styles.reel} />
             <circle r="4" className={styles.hub} />
             {[0, 120, 240].map((a) => (
-              <rect key={a} x="-1.5" y="-12" width="3" height="7" rx="1" transform={`rotate(${a})`} className={styles.spoke} />
+              <rect
+                key={a}
+                x="-1.5"
+                y="-12"
+                width="3"
+                height="7"
+                rx="1"
+                transform={`rotate(${a})`}
+                className={styles.spoke}
+              />
             ))}
           </g>
         </g>

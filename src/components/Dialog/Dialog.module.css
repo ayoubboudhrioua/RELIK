@@ -7,7 +7,10 @@
   border-radius: var(--radius-case);
   background: var(--putty);
   color: var(--ink);
-  box-shadow: var(--shadow-raised), 0 0 0 1px rgb(115 107 89 / 0.5), 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  box-shadow:
+    var(--shadow-raised),
+    0 0 0 1px rgb(115 107 89 / 0.5),
+    0 30px 60px -20px rgb(0 0 0 / 0.6);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -19,7 +22,10 @@
 .dialog[data-tone='graphite'] {
   background: var(--graphite);
   color: var(--paper-on-dark);
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000, 0 30px 60px -20px rgb(0 0 0 / 0.7);
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000,
+    0 30px 60px -20px rgb(0 0 0 / 0.7);
 }
 
 .dialog::backdrop {
@@ -62,8 +68,14 @@
   padding: var(--space-6) clamp(var(--space-5), 4vw, var(--space-7)) var(--space-7);
 }
 
-.screwL { top: 12px; left: 12px; }
-.screwR { top: 12px; right: 12px; }
+.screwL {
+  top: 12px;
+  left: 12px;
+}
+.screwR {
+  top: 12px;
+  right: 12px;
+}
 
 .header {
   display: flex;

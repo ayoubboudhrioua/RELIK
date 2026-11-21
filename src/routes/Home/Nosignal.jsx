@@ -14,7 +14,7 @@ function drawNoise(ctx) {
   for (let i = 0; i < px.length; i += 4) {
     const v = Math.random() * 255
     px[i] = v
-    px[i + 1] = v 
+    px[i + 1] = v
     px[i + 2] = v
     px[i + 3] = 255
   }

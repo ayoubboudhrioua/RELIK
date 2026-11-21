@@ -121,7 +121,9 @@
   height: 88px;
   margin-bottom: var(--space-3);
   border-radius: var(--radius-key);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 
 .hex {
@@ -173,12 +175,29 @@
   text-wrap: balance;
 }
 
-.sDisplay { font-size: var(--text-display); font-weight: 900; letter-spacing: -0.03em; }
-.sRoom { font-size: var(--text-3xl); }
-.sPanel { font-size: var(--text-2xl); line-height: var(--leading-snug); }
-.sCard { font-size: var(--text-xl); line-height: var(--leading-snug); }
-.sLead { font-size: var(--text-lg); max-width: 52ch; }
-.sBody { max-width: var(--measure); }
+.sDisplay {
+  font-size: var(--text-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.sRoom {
+  font-size: var(--text-3xl);
+}
+.sPanel {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+}
+.sCard {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+.sLead {
+  font-size: var(--text-lg);
+  max-width: 52ch;
+}
+.sBody {
+  max-width: var(--measure);
+}
 
 .sLabel {
   font-family: var(--font-mono);
@@ -248,9 +267,22 @@
   background: var(--putty);
 }
 
-.raised { box-shadow: var(--shadow-raised), 0 0 0 1px rgb(115 107 89 / 0.35); }
-.inset { background: var(--putty-deep); box-shadow: var(--shadow-inset); }
-.travel { background: var(--putty-light); border: 1px solid var(--line); box-shadow: 0 4px 0 #a99e86, 0 7px 12px -3px rgb(0 0 0 / 0.35); }
+.raised {
+  box-shadow:
+    var(--shadow-raised),
+    0 0 0 1px rgb(115 107 89 / 0.35);
+}
+.inset {
+  background: var(--putty-deep);
+  box-shadow: var(--shadow-inset);
+}
+.travel {
+  background: var(--putty-light);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 4px 0 #a99e86,
+    0 7px 12px -3px rgb(0 0 0 / 0.35);
+}
 
 /* ---------- Component benches ---------- */
 .components {
@@ -267,12 +299,16 @@
   padding: clamp(var(--space-5), 3vw, var(--space-7));
   border-radius: var(--radius-case);
   background: var(--putty);
-  box-shadow: var(--shadow-raised), 0 0 0 1px rgb(115 107 89 / 0.35);
+  box-shadow:
+    var(--shadow-raised),
+    0 0 0 1px rgb(115 107 89 / 0.35);
 }
 
 .demo[data-tone='graphite'] {
   background: var(--graphite);
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000;
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000;
 }
 
 .demoHead {

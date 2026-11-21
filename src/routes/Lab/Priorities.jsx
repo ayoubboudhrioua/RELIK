@@ -53,7 +53,11 @@ export function Priorities({ values, priority, onChange }) {
                 {t.priorities.map((p) => {
                   const future = table[p.id][id]
                   return (
-                    <td key={p.id} data-current={priority === p.id || undefined} data-top={future.rank === 1 || undefined}>
+                    <td
+                      key={p.id}
+                      data-current={priority === p.id || undefined}
+                      data-top={future.rank === 1 || undefined}
+                    >
                       <span className={styles.cellRank}>#{future.rank}</span> {t.fit[future.fit]}
                     </td>
                   )

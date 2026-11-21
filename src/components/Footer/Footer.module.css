@@ -17,12 +17,24 @@
   padding: var(--space-8) var(--gutter) var(--space-6);
 }
 
-.screwL { top: 16px; left: 16px; }
-.screwR { top: 16px; right: 16px; }
+.screwL {
+  top: 16px;
+  left: 16px;
+}
+.screwR {
+  top: 16px;
+  right: 16px;
+}
 
-.brand { grid-area: brand; }
-.nav { grid-area: nav; }
-.crt { grid-area: crt; }
+.brand {
+  grid-area: brand;
+}
+.nav {
+  grid-area: nav;
+}
+.crt {
+  grid-area: crt;
+}
 
 .wordmark {
   font-family: var(--font-display);

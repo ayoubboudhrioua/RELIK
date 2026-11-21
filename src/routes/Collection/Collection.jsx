@@ -64,7 +64,8 @@ function Rack() {
       items.filter(
         (item) =>
           (!status || item.status === status) &&
-          (!query || normalise(`${item.name} ${item.maker} ${item.story} ${item.year ?? ''}`).includes(normalise(query))),
+          (!query ||
+            normalise(`${item.name} ${item.maker} ${item.story} ${item.year ?? ''}`).includes(normalise(query))),
       ),
     [items, query, status],
   )
@@ -194,9 +195,22 @@ function Rack() {
               <fieldset className={styles.statusFilter}>
                 <legend className={styles.legend}>{t.statusFilter}</legend>
                 <div className={styles.statusSwitches}>
-                  <Switch type="radio" name="status-filter" label={t.allStatuses} checked={!status} onChange={() => setStatus('')} />
+                  <Switch
+                    type="radio"
+                    name="status-filter"
+                    label={t.allStatuses}
+                    checked={!status}
+                    onChange={() => setStatus('')}
+                  />
                   {STATUSES.map((s) => (
-                    <Switch key={s} type="radio" name="status-filter" label={s} checked={status === s} onChange={() => setStatus(s)} />
+                    <Switch
+                      key={s}
+                      type="radio"
+                      name="status-filter"
+                      label={s}
+                      checked={status === s}
+                      onChange={() => setStatus(s)}
+                    />
                   ))}
                 </div>
               </fieldset>

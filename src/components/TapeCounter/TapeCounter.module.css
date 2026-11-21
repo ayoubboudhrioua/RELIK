@@ -10,8 +10,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-.sm { font-size: 1rem; }
-.lg { font-size: 2rem; }
+.sm {
+  font-size: 1rem;
+}
+.lg {
+  font-size: 2rem;
+}
 
 /* The housing: a dark strip with one window per wheel. */
 .housing {
@@ -75,5 +79,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wheel { transition: none; }
+  .wheel {
+    transition: none;
+  }
 }

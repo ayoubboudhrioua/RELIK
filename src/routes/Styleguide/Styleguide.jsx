@@ -62,7 +62,9 @@ export default function Styleguide() {
 
       {/* ---------- Colour ---------- */}
       <section id="colour" className={styles.section} aria-labelledby="colour-h">
-        <h2 id="colour-h" className={styles.h2}>{t.sections.colour}</h2>
+        <h2 id="colour-h" className={styles.h2}>
+          {t.sections.colour}
+        </h2>
         <p className={styles.note}>{t.swatchNote}</p>
         {swatchGroups.map((group) => (
           <div key={group.name} className={styles.swatchGroup}>
@@ -84,7 +86,9 @@ export default function Styleguide() {
 
       {/* ---------- Type ---------- */}
       <section id="type" className={styles.section} aria-labelledby="type-h">
-        <h2 id="type-h" className={styles.h2}>{t.sections.type}</h2>
+        <h2 id="type-h" className={styles.h2}>
+          {t.sections.type}
+        </h2>
         <dl className={styles.typeList}>
           {typeSpecimens.map((spec) => (
             <div key={spec.token} className={styles.typeRow}>
@@ -102,7 +106,9 @@ export default function Styleguide() {
 
       {/* ---------- Space, radius, depth ---------- */}
       <section id="depth" className={styles.section} aria-labelledby="depth-h">
-        <h2 id="depth-h" className={styles.h2}>{t.sections.depth}</h2>
+        <h2 id="depth-h" className={styles.h2}>
+          {t.sections.depth}
+        </h2>
         <div className={styles.depthGrid}>
           <ul role="list" className={styles.spaceList}>
             {spaceScale.map(([token, px]) => (
@@ -118,21 +124,34 @@ export default function Styleguide() {
               <li key={token}>
                 <span className={styles.radiusChip} style={{ borderRadius: value }} />
                 <code className={styles.token}>{token}</code>
-                <span className={styles.role}>{value}: {use}</span>
+                <span className={styles.role}>
+                  {value}: {use}
+                </span>
               </li>
             ))}
           </ul>
           <ul role="list" className={styles.shadowList}>
-            <li><span className={`${styles.shadowChip} ${styles.raised}`} />{d.raised}</li>
-            <li><span className={`${styles.shadowChip} ${styles.inset}`} />{d.inset}</li>
-            <li><span className={`${styles.shadowChip} ${styles.travel}`} />{d.keyTravel}</li>
+            <li>
+              <span className={`${styles.shadowChip} ${styles.raised}`} />
+              {d.raised}
+            </li>
+            <li>
+              <span className={`${styles.shadowChip} ${styles.inset}`} />
+              {d.inset}
+            </li>
+            <li>
+              <span className={`${styles.shadowChip} ${styles.travel}`} />
+              {d.keyTravel}
+            </li>
           </ul>
         </div>
       </section>
 
       {/* ---------- Components ---------- */}
       <section id="components" className={styles.section} aria-labelledby="components-h">
-        <h2 id="components-h" className={styles.h2}>{t.sections.components}</h2>
+        <h2 id="components-h" className={styles.h2}>
+          {t.sections.components}
+        </h2>
 
         <div className={styles.components}>
           <Demo name="Panel">
@@ -151,11 +170,49 @@ export default function Styleguide() {
               wide
               items={[
                 [s.default, <SpecimenBay key="a" object={demoObject} to="/styleguide" headingAs="h4" />],
-                [s.hover, <SpecimenBay key="b" object={demoObject} to="/styleguide" headingAs="h4" data-demo="hover" showStory={false} />],
-                [s.focus, <SpecimenBay key="c" object={demoObject} to="/styleguide" headingAs="h4" data-demo="focus" showStory={false} />],
+                [
+                  s.hover,
+                  <SpecimenBay
+                    key="b"
+                    object={demoObject}
+                    to="/styleguide"
+                    headingAs="h4"
+                    data-demo="hover"
+                    showStory={false}
+                  />,
+                ],
+                [
+                  s.focus,
+                  <SpecimenBay
+                    key="c"
+                    object={demoObject}
+                    to="/styleguide"
+                    headingAs="h4"
+                    data-demo="focus"
+                    showStory={false}
+                  />,
+                ],
                 [s.loading, <SpecimenBay key="d" object={demoObject} state="loading" />],
-                [s.error, <SpecimenBay key="e" object={{ ...demoObject, image: 'objects/missing.webp' }} headingAs="h4" showStory={false} />],
-                [d.dark, <SpecimenBay key="f" object={demoObjectDark} tone="graphite" to="/styleguide" headingAs="h4" showStory={false} />],
+                [
+                  s.error,
+                  <SpecimenBay
+                    key="e"
+                    object={{ ...demoObject, image: 'objects/missing.webp' }}
+                    headingAs="h4"
+                    showStory={false}
+                  />,
+                ],
+                [
+                  d.dark,
+                  <SpecimenBay
+                    key="f"
+                    object={demoObjectDark}
+                    tone="graphite"
+                    to="/styleguide"
+                    headingAs="h4"
+                    showStory={false}
+                  />,
+                ],
               ]}
             />
           </Demo>
@@ -172,28 +229,42 @@ export default function Styleguide() {
             <StateGrid
               wide
               items={[
-                [s.on, (
+                [
+                  s.on,
                   <Screen key="a" label="Demo screen">
-                    <ScreenLine dim size="sm">{d.screenBoot}</ScreenLine>
-                    <ScreenLine>{d.screenReady}<Cursor /></ScreenLine>
-                  </Screen>
-                )],
-                ['VFD', (
+                    <ScreenLine dim size="sm">
+                      {d.screenBoot}
+                    </ScreenLine>
+                    <ScreenLine>
+                      {d.screenReady}
+                      <Cursor />
+                    </ScreenLine>
+                  </Screen>,
+                ],
+                [
+                  'VFD',
                   <Screen key="b" tone="vfd" label="Demo VFD">
                     <ScreenLine size="lg">0451</ScreenLine>
-                    <ScreenLine dim size="sm">{d.counterLabel}</ScreenLine>
-                  </Screen>
-                )],
-                [s.loading, (
+                    <ScreenLine dim size="sm">
+                      {d.counterLabel}
+                    </ScreenLine>
+                  </Screen>,
+                ],
+                [
+                  s.loading,
                   <Screen key="c" state="loading" label="Demo screen loading">
-                    <ScreenLine>{en.common.loading.toUpperCase()}<Cursor /></ScreenLine>
-                  </Screen>
-                )],
-                [s.error, (
+                    <ScreenLine>
+                      {en.common.loading.toUpperCase()}
+                      <Cursor />
+                    </ScreenLine>
+                  </Screen>,
+                ],
+                [
+                  s.error,
                   <Screen key="d" state="error" label="Demo screen error">
                     <ScreenLine>{d.screenError}</ScreenLine>
-                  </Screen>
-                )],
+                  </Screen>,
+                ],
                 [s.off, <Screen key="e" state="off" label="Demo screen off" />],
               ]}
             />
@@ -239,13 +310,31 @@ export default function Styleguide() {
                 <Fader label={en.lab.inputs[0].label} words={fWords} value={faderValue} onChange={setFaderValue} />
               </FaderCell>
               <FaderCell caption={s.hover}>
-                <Fader label={en.lab.inputs[1].label} words={en.lab.inputs[1].words} value={3} onChange={() => {}} data-demo="hover" />
+                <Fader
+                  label={en.lab.inputs[1].label}
+                  words={en.lab.inputs[1].words}
+                  value={3}
+                  onChange={() => {}}
+                  data-demo="hover"
+                />
               </FaderCell>
               <FaderCell caption={s.focus}>
-                <Fader label={en.lab.inputs[2].label} words={en.lab.inputs[2].words} value={2} onChange={() => {}} data-demo="focus" />
+                <Fader
+                  label={en.lab.inputs[2].label}
+                  words={en.lab.inputs[2].words}
+                  value={2}
+                  onChange={() => {}}
+                  data-demo="focus"
+                />
               </FaderCell>
               <FaderCell caption={s.disabled}>
-                <Fader label={en.lab.inputs[3].label} words={en.lab.inputs[3].words} value={1} onChange={() => {}} disabled />
+                <Fader
+                  label={en.lab.inputs[3].label}
+                  words={en.lab.inputs[3].words}
+                  value={1}
+                  onChange={() => {}}
+                  disabled
+                />
               </FaderCell>
             </div>
             <div className={styles.faderHorizontal}>
@@ -262,12 +351,26 @@ export default function Styleguide() {
           <Demo name="LedMeter" tone="graphite">
             <div className={styles.meterStack}>
               {d.meters.map((m) => (
-                <LedMeter key={m.label} label={m.label} fit={m.fit} lit={m.lit} rank={m.rank} highlight={m.rank === 1} />
+                <LedMeter
+                  key={m.label}
+                  label={m.label}
+                  fit={m.fit}
+                  lit={m.lit}
+                  rank={m.rank}
+                  highlight={m.rank === 1}
+                />
               ))}
             </div>
             <div className={styles.row}>
               {d.meters.map((m) => (
-                <LedMeter key={m.label} orientation="vertical" label={m.label} fit={m.fit} lit={m.lit} highlight={m.rank === 1} />
+                <LedMeter
+                  key={m.label}
+                  orientation="vertical"
+                  label={m.label}
+                  fit={m.fit}
+                  lit={m.lit}
+                  highlight={m.rank === 1}
+                />
               ))}
               <div className={styles.vu}>
                 <LedMeter decorative lit={7} />
@@ -345,12 +448,42 @@ function KeyStates({ variant, icon, label }) {
   return (
     <StateGrid
       items={[
-        [s.default, <TransportKey key="a" variant={variant} icon={icon}>{label}</TransportKey>],
-        [s.hover, <TransportKey key="b" variant={variant} icon={icon} data-demo="hover">{label}</TransportKey>],
-        [s.focus, <TransportKey key="c" variant={variant} icon={icon} data-demo="focus">{label}</TransportKey>],
-        [s.active, <TransportKey key="d" variant={variant} icon={icon} data-demo="active">{label}</TransportKey>],
-        [s.disabled, <TransportKey key="e" variant={variant} icon={icon} disabled>{label}</TransportKey>],
-        [s.loading, <TransportKey key="f" variant={variant} icon={icon} loading loadingLabel={d.saving}>{label}</TransportKey>],
+        [
+          s.default,
+          <TransportKey key="a" variant={variant} icon={icon}>
+            {label}
+          </TransportKey>,
+        ],
+        [
+          s.hover,
+          <TransportKey key="b" variant={variant} icon={icon} data-demo="hover">
+            {label}
+          </TransportKey>,
+        ],
+        [
+          s.focus,
+          <TransportKey key="c" variant={variant} icon={icon} data-demo="focus">
+            {label}
+          </TransportKey>,
+        ],
+        [
+          s.active,
+          <TransportKey key="d" variant={variant} icon={icon} data-demo="active">
+            {label}
+          </TransportKey>,
+        ],
+        [
+          s.disabled,
+          <TransportKey key="e" variant={variant} icon={icon} disabled>
+            {label}
+          </TransportKey>,
+        ],
+        [
+          s.loading,
+          <TransportKey key="f" variant={variant} icon={icon} loading loadingLabel={d.saving}>
+            {label}
+          </TransportKey>,
+        ],
       ]}
     />
   )

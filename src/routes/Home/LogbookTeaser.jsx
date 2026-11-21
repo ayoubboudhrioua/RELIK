@@ -3,6 +3,7 @@ import { DymoLabel } from '../../components/DymoLabel/DymoLabel.jsx'
 import { getObject, getLogbook } from '../../data/objects.js'
 import { en } from '../../content/en.js'
 import styles from './LogbookTeaser.module.css'
+import { imageSize } from '../../data/imageSizes.js'
 
 const t = en.home.LogbookTeaser
 
@@ -20,6 +21,7 @@ export function LogbookTeaser() {
           <div className={styles.plate}>
             <img
               src={`/images/${walkman.altImage}`}
+              {...imageSize(walkman.altImage)}
               alt={walkman.altImageAlt}
               loading="lazy"
               decoding="async"

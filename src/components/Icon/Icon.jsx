@@ -61,7 +61,12 @@ const REEL = (
   <>
     <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.75" />
     <circle cx="12" cy="12" r="2" />
-    <path d="M12 4.75v3.5M18.3 15.6l-3-1.75M5.7 15.6l3-1.75" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" />
+    <path
+      d="M12 4.75v3.5M18.3 15.6l-3-1.75M5.7 15.6l3-1.75"
+      stroke="currentColor"
+      strokeWidth="2.25"
+      strokeLinecap="round"
+    />
   </>
 )
 

@@ -131,7 +131,10 @@ export function useStoryMotion({ sectionRef, reelsRef, triggerRef, mode, onProgr
 
       // Pinned: chapter i is on screen from i to i + 1 on the timeline.
       // Inline start values, so the timeline never depends on React's data-active.
-      gsap.set(parts.map((c) => c.chapter), { opacity: (i) => (i === 0 ? 1 : 0) })
+      gsap.set(
+        parts.map((c) => c.chapter),
+        { opacity: (i) => (i === 0 ? 1 : 0) },
+      )
       const master = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {

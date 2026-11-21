@@ -53,7 +53,13 @@ export function ResetPassword() {
         <form className={styles.form} onSubmit={form.submit} noValidate>
           <p className={styles.note}>{t.reset.text}</p>
           <ErrorSummary ref={form.summaryRef} title={t.errors.summary} errors={form.summary(ids)} />
-          <Field id={ids.email} label={t.fields.email} type="email" autoComplete="email" {...form.fieldProps('email')} />
+          <Field
+            id={ids.email}
+            label={t.fields.email}
+            type="email"
+            autoComplete="email"
+            {...form.fieldProps('email')}
+          />
           <div className={styles.actions}>
             <TransportKey type="submit" variant="signal" icon="play" loading={form.submitting} loadingLabel={t.working}>
               {t.reset.submit}

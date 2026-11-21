@@ -60,7 +60,9 @@
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .searchInput {
@@ -107,7 +109,9 @@
   padding: var(--space-5) var(--space-6);
   border-radius: var(--radius-case);
   background: var(--putty);
-  box-shadow: var(--shadow-raised), 0 0 0 1px rgb(115 107 89 / 0.35);
+  box-shadow:
+    var(--shadow-raised),
+    0 0 0 1px rgb(115 107 89 / 0.35);
 }
 
 .toolbar {
@@ -154,7 +158,9 @@
   padding: var(--space-6);
   border-radius: var(--radius-case);
   background: var(--graphite);
-  box-shadow: var(--shadow-raised-dark), 0 0 0 1px #000;
+  box-shadow:
+    var(--shadow-raised-dark),
+    0 0 0 1px #000;
 }
 
 /* Same width as the page column (page max minus the gutters). */

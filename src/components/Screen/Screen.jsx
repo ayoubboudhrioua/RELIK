@@ -26,7 +26,7 @@ export function Screen({
 
   return (
     <div
-      className={`${styles.bezel} ${frame === 'tv' ? styles.tv: ''} ${className}`}
+      className={`${styles.bezel} ${frame === 'tv' ? styles.tv : ''} ${className}`}
       data-tone={tone}
       data-state={state}
       data-power-on={powerOn || undefined}
@@ -36,21 +36,25 @@ export function Screen({
     >
       <div className={styles.glass} data-glass="">
         {backdrop}
-        <div className={`${styles.content} ${contentClassName}`} {...liveProps} aria-busy={state === 'loading' || undefined}>
+        <div
+          className={`${styles.content} ${contentClassName}`}
+          {...liveProps}
+          aria-busy={state === 'loading' || undefined}
+        >
           {state === 'off' ? <span className="visually-hidden">Screen off</span> : children}
         </div>
         <span className={styles.scanlines} aria-hidden="true" />
         <span className={styles.reflection} aria-hidden="true" />
       </div>
       {frame === 'tv' && (
-      <div className={styles.tvControls} aria-hidden="true">
-        <span className={styles.tvBrand}>RELIK</span>
-        <span className={styles.tvGrille} />
-        <span className={styles.tvKnob} />
-        <span className={styles.tvKnob} />
-        <span className={styles.tvLed} data-on={state === 'on' || undefined} />
-      </div>
-)}
+        <div className={styles.tvControls} aria-hidden="true">
+          <span className={styles.tvBrand}>RELIK</span>
+          <span className={styles.tvGrille} />
+          <span className={styles.tvKnob} />
+          <span className={styles.tvKnob} />
+          <span className={styles.tvLed} data-on={state === 'on' || undefined} />
+        </div>
+      )}
     </div>
   )
 }
@@ -62,7 +66,5 @@ export function Cursor() {
 
 // A line of large screen text in VT323 (always 20px or more).
 export function ScreenLine({ children, size = 'md', dim = false, as: Tag = 'p' }) {
-  return (
-    <Tag className={`${styles.line} ${styles[size] ?? ''} ${dim ? styles.dim : ''}`}>{children}</Tag>
-  )
+  return <Tag className={`${styles.line} ${styles[size] ?? ''} ${dim ? styles.dim : ''}`}>{children}</Tag>
 }
