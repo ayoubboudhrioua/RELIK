@@ -116,6 +116,25 @@ describe('/api/collection', () => {
     expect((await call('DELETE', `/collection/${added.body.id}`, undefined, t)).status).toBe(404)
   })
 
+  it('refuses an unknown status on an edit', async () => {
+    const t = await token()
+    const added = await call('POST', '/collection', { name: 'Minitel 1B', status: 'Stored' }, t)
+    const { status, body } = await call('PATCH', `/collection/${added.body.id}`, { status: 'Lost' }, t)
+    expect(status).toBe(400)
+    expect(body).toEqual({ error: 'invalid', fields: { status: 'statusRequired' } })
+  })
+
+  it('keeps each account out of the others', async () => {
+    const t = await token()
+    const added = await call('POST', '/collection', { name: 'Minitel 1B', status: 'Stored' }, t)
+    const riley = { name: 'Riley', email: 'riley@example.com', password: 'cassette79' }
+    const other = (await call('POST', '/auth/register', riley)).body.token
+    const path = `/collection/${added.body.id}`
+    expect((await call('PATCH', path, { name: 'Mine now' }, other)).status).toBe(404)
+    expect((await call('DELETE', path, undefined, other)).status).toBe(404)
+    expect((await call('GET', '/collection', undefined, t)).body[0].name).toBe('Minitel 1B')
+  })
+
   it('refuses an invalid item', async () => {
     const t = await token()
     const { status, body } = await call('POST', '/collection', { name: '', status: 'Stored' }, t)

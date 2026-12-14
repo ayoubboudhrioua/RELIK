@@ -8,7 +8,19 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import prettier from 'eslint-config-prettier'
 
 export default [
-  { ignores: ['dist/', 'node_modules/', 'test-results/', 'playwright-report/', 'src/components/ReactBits/'] },
+  {
+    ignores: [
+      'dist/',
+      'node_modules/',
+      'test-results/',
+      'playwright-report/',
+      'src/components/ReactBits/',
+      // Local helpers that are not in Git (see .gitignore).
+      '.agents/',
+      '.claude/',
+      'scripts/',
+    ],
+  },
 
   js.configs.recommended,
 

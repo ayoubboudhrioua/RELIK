@@ -6,7 +6,10 @@ import { defineConfig, devices } from '@playwright/test'
 // or reuses ones already running.
 export default defineConfig({
   testDir: './e2e',
-  timeout: 30_000,
+  // One browser at a time: several at once slow each other down (the CRT
+  // background is drawn without a graphics card here) until tests time out.
+  timeout: 60_000,
+  workers: 1,
   fullyParallel: false,
   reporter: 'list',
   use: {
@@ -21,7 +24,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'node server/index.js --port 3001 --fresh --db test-results/e2e-db.json',
+      command: 'node server/index.js --port 3001 --fresh --db test-results/e2e.sqlite',
       url: 'http://localhost:3001/api/health',
       reuseExistingServer: true,
     },

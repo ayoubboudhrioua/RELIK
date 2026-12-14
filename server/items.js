@@ -1,12 +1,17 @@
 // Building and editing collection items (a "Logbook" in the interface).
 // Plain functions, no Express: easy to read and to test.
 import { randomUUID } from 'node:crypto'
-import { getObject, seed } from './seed.js'
+import { seed } from './seed-data.js'
+import { findObject } from './repositories/objects.js'
 
 export const STATUSES = ['In use', 'Stored', 'Needs repair', 'Preserved']
 
 function text(value) {
   return typeof value === 'string' ? value.trim() : ''
+}
+
+function categoryOf(value) {
+  return typeof value === 'string' ? value : 'Other electronics'
 }
 
 function yearOrNull(value) {
@@ -42,7 +47,7 @@ export function newItem(data) {
     name: text(data.name),
     maker: text(data.maker),
     year: yearOrNull(data.year),
-    category: data.category ?? 'Other electronics',
+    category: categoryOf(data.category),
     status: STATUSES.includes(data.status) ? data.status : 'Stored',
     condition: text(data.condition),
     story: text(data.story),
@@ -60,7 +65,8 @@ export function editItem(item, changes) {
   for (const key of EDITABLE) {
     if (!(key in changes)) continue
     if (key === 'year') updated.year = yearOrNull(changes.year)
-    else if (key === 'status' || key === 'category') updated[key] = changes[key]
+    else if (key === 'status') updated.status = changes.status
+    else if (key === 'category') updated.category = categoryOf(changes.category)
     else updated[key] = text(changes[key])
   }
   // Once the owner edits a sample Logbook, the text is theirs.
@@ -71,10 +77,10 @@ export function editItem(item, changes) {
 
 // The demo account starts with the sample collection from the seed data.
 // Its stories and conditions are fictional, so they are flagged isSample.
-export function sampleItems() {
+export function sampleItems(db) {
   return seed.sampleCollection
     .map((entry) => {
-      const object = getObject(entry.objectId)
+      const object = findObject(db, entry.objectId)
       if (!object) return null
       return itemFromObject(object, {
         status: STATUSES.includes(entry.status) ? entry.status : 'Stored',

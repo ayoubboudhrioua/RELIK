@@ -32,7 +32,7 @@ Les visiteurs peuvent aussi créer un compte et tenir leur propre collection d'o
 | Style | **CSS Modules** + variables CSS | Les classes restent locales à chaque composant. La charte graphique de l'Objectif 2 (couleurs, typographies, espacements) est centralisée dans `src/styles/tokens.css`. |
 | Animation | **GSAP** + **Lenis** | Séquence de démarrage, histoire défilante du Walkman, apparitions au défilement. Tout est désactivé quand le système demande moins d'animations (`prefers-reduced-motion`). |
 | Backend | **Node.js** + **Express 5** | Le même langage (JavaScript) côté navigateur et côté serveur. Express suffit pour une petite API REST et se lit facilement. Le serveur réutilise le code de validation (`validation.js`) et de recherche (`archiveQuery.js`) du frontend. |
-| Données | Fichier **JSON** (`server/data/db.json`) | Suffisant pour un prototype : aucune base de données à installer. Le module `server/db.js` pourrait être remplacé par SQLite ou MongoDB sans changer les routes. |
+| Données | **SQLite** avec **better-sqlite3** | Une vraie base SQL (clés étrangères, contraintes, transactions) dans un seul fichier, `server/data/relik.sqlite`, sans serveur à installer. Elle contient les comptes, les sessions, les objets de l'archive et les collections. Schéma et choix détaillés dans [`docs/DATABASE.md`](docs/DATABASE.md). |
 | Tests | **Vitest** + **Playwright** | Tests unitaires et tests de l'API ; parcours complets dans Chrome, Firefox, Safari (WebKit) et sur mobile. |
 
 **Pourquoi React plutôt qu'Angular ou Vue ?** Angular impose plus de structure (TypeScript, modules,
@@ -56,8 +56,8 @@ services injectés) qu'il n'en faut pour un projet de cette taille. Vue aurait c
 
 - **Formulaires dynamiques** : erreurs sous chaque champ, résumé des erreurs qui prend le focus, état
   « chargement » pendant l'appel au serveur, erreurs renvoyées par le serveur affichées au bon endroit.
-- **Données gérées par une API REST** : comptes, sessions et collections sont gardés sur le serveur.
-  L'Archive lit ses objets dans l'API (`GET /api/objects`) : squelette pendant le chargement, écran
+- **Données gérées par une API REST** : comptes, sessions, collections et objets de l'archive sont gardés
+  dans la base SQLite du serveur. L'Archive lit ses objets dans l'API (`GET /api/objects`) : squelette pendant le chargement, écran
   « NO SIGNAL » avec un bouton « Try again » si le serveur ne répond pas.
   Un objet enregistré sans être connecté attend dans le navigateur et rejoint la collection à la connexion.
 - **Gestion d'état** : `AuthProvider` et `CollectionProvider` (Context + hooks) partagent la session et
@@ -81,6 +81,9 @@ npm run dev:all
 - Site : <http://localhost:5173>
 - API : <http://localhost:3001/api/health> doit répondre `{"ok":true}`
 
+Au premier démarrage, l'API crée la base `server/data/relik.sqlite` et la remplit toute seule (objets de
+l'archive et compte de démonstration). Il n'y a rien d'autre à installer.
+
 `npm run dev:all` lance ensemble le site (Vite) et l'API (Express). On peut aussi les lancer dans deux
 terminaux séparés : `npm run dev` et `npm run server`.
 
@@ -102,6 +105,8 @@ En développement, utiliser le port **5173** : le port 3001 ne sert alors que l'
 | `npm run dev:all` | Site + API en développement |
 | `npm run dev` | Site seul (Vite, port 5173) |
 | `npm run server` | API seule (Express, port 3001), redémarre à chaque modification |
+| `npm run db:seed` | Crée la base si besoin, puis ajoute ou met à jour les objets de l'archive (aussi fait à chaque démarrage) |
+| `npm run db:reset` | Vide la base, comptes compris, puis la remplit à nouveau |
 | `npm run build` | Build de production dans `dist/` |
 | `npm start` | Construit le site, puis sert l'API et le site sur le port 3001 |
 | `npm run test` | Tests unitaires et tests de l'API (Vitest) |
@@ -110,8 +115,11 @@ En développement, utiliser le port **5173** : le port 3001 ne sert alors que l'
 | `npm run format` | Met tout le code en forme avec Prettier (`npm run format:check` vérifie seulement) |
 | `npm run images` | Compresse les photos de `public/images` et met à jour leurs dimensions (`tools/optimise-images.mjs`) |
 
-Pour repartir d'une base vide, supprimer `server/data/db.json` (le fichier est recréé au démarrage, avec
-le compte de démonstration).
+Pour repartir d'une base neuve, lancer `npm run db:reset` : **tous les comptes et toutes les collections sont
+effacés**, puis l'archive et le compte de démonstration sont recréés.
+
+Si un ancien fichier `server/data/db.json` (première version du projet) est présent, ses comptes, sessions et
+collections sont importés au démarrage, puis le fichier est renommé `db.json.imported`.
 
 ## 4. API REST
 
@@ -135,7 +143,10 @@ Toutes les adresses commencent par `/api`. Les routes marquées 🔒 demandent l
 | DELETE | `/api/collection/:id` 🔒 | | `204` · `404` |
 | DELETE | `/api/collection/objects/:objectId` 🔒 | | `204` |
 
-Les mots de passe sont hachés avec _scrypt_ (module `node:crypto`) et ne sont jamais stockés en clair.
+Les mots de passe sont hachés avec _scrypt_ (module `node:crypto`) et ne sont jamais stockés en clair. La base
+ne garde que l'empreinte SHA-256 des jetons de session, qui expirent après 30 jours (réponse `401` ensuite).
+
+Le passage de JSON à SQLite n'a changé ni les adresses, ni les réponses, ni les codes d'erreur.
 
 Exemple :
 
@@ -148,7 +159,7 @@ curl -X POST http://localhost:3001/api/auth/login \
 ## 5. Tests
 
 ```bash
-npm run test                                   # 63 tests : modèle du Lab, services, API, recherche, données
+npm run test                                   # 91 tests : modèle du Lab, services, API, base de données, recherche
 npx playwright install chromium firefox webkit # une seule fois
 npm run test:e2e                               # parcours A, B, C + cas limites
 ```
@@ -171,8 +182,14 @@ server/            API Express
   index.js         démarrage (options --port, --db, --fresh, --site)
   app.js           application Express : routes /api, site construit, erreurs
   routes/          auth.js, collection.js, objects.js
-  db.js            base JSON (server/data/db.json, hors Git)
-  items.js, seed.js, passwords.js, demo.js
+  db.js            ouvre la base SQLite (server/data/relik.sqlite, hors Git)
+  migrations/      schéma SQL versionné (001_init.sql)
+  migrate.js       applique les migrations manquantes
+  repositories/    toutes les requêtes SQL (users, sessions, objects, collections)
+  seed.js, demo.js remplissage : archive et compte de démonstration
+  import-json.js   import unique de l'ancien db.json
+  manage-db.js     commandes db:seed et db:reset
+  items.js, passwords.js, http.js, options.js, seed-data.js
 src/
   app/             providers, routes, mise en page
   routes/          un dossier par page
@@ -185,12 +202,12 @@ src/
   styles/          variables de la charte graphique et styles globaux
 e2e/               tests Playwright
 tools/             optimise-images.mjs (npm run images)
-docs/              ARCHITECTURE.md, DESIGN.md, PRODUCT.md
+docs/              ARCHITECTURE.md, DATABASE.md, DESIGN.md, PRODUCT.md
 public/            polices, images, favicon
 ```
 
-Le fonctionnement détaillé est décrit dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) et
-[`GETTING_STARTED.md`](GETTING_STARTED.md).
+Le fonctionnement détaillé est décrit dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+[`docs/DATABASE.md`](docs/DATABASE.md) et [`GETTING_STARTED.md`](GETTING_STARTED.md).
 
 ## 7. Organisation de l'équipe
 
@@ -204,15 +221,16 @@ Le fonctionnement détaillé est décrit dans [`docs/ARCHITECTURE.md`](docs/ARCH
   la collection d'exemple) portent l'étiquette **Sample**.
 - Les résultats du Decision Lab sont illustratifs : ce n'est ni une expertise de réparation ni une
   estimation de valeur.
-- La sécurité reste celle d'un projet de cours : pas de HTTPS en local, jeton de session simple, base
-  JSON. Ne pas utiliser un vrai mot de passe.
+- La sécurité reste celle d'un projet de cours : pas de HTTPS en local, pas de limite au nombre
+  d'essais de connexion, base de données non chiffrée. Ne pas utiliser un vrai mot de passe.
+- SQLite convient à un seul serveur. Avec plusieurs serveurs, il faudrait une base comme PostgreSQL.
 - La réinitialisation du mot de passe est simulée : aucun email n'est envoyé.
 
 ## 9. Évolutions possibles
 
 Traduction française de l'interface (`src/content/fr.js`), annulation après suppression d'un objet,
 Logbooks complets pour plus d'objets, ajout de photos par les utilisateurs, QR codes vers les fiches,
-base de données SQLite ou MongoDB , communication entre les utilisateurs pour se négocier entre eux 
+communication entre les utilisateurs pour se négocier entre eux 
 
 ## Crédits
 

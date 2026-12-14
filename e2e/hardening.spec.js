@@ -33,12 +33,16 @@ test('a very long name and story never push the page sideways', async ({ page },
   expect(overflow).toBeLessThanOrEqual(0)
 })
 
-test('keyboard only: skip link, search, filter, open a Logbook and save', async ({ page }) => {
+test('keyboard only: skip link, search, filter, open a Logbook and save', async ({ page, browserName }) => {
   await page.goto('/archive')
 
   // The skip link is the first stop and moves focus to the main content.
-  await page.keyboard.press('Tab')
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  // Safari leaves links out of the Tab order by default (a browser setting), so there
+  // the test focuses the link itself and only checks that it works.
+  const skipLink = page.getByRole('link', { name: 'Skip to content' })
+  if (browserName === 'webkit') await skipLink.focus()
+  else await page.keyboard.press('Tab')
+  await expect(skipLink).toBeFocused()
   await page.keyboard.press('Enter')
 
   // Type in the archive search.

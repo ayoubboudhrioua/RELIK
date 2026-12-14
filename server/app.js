@@ -5,21 +5,19 @@ import { fileURLToPath } from 'node:url'
 import { authRouter } from './routes/auth.js'
 import { collectionRouter } from './routes/collection.js'
 import { objectsRouter } from './routes/objects.js'
-import { ensureDemoAccount } from './demo.js'
 import { sendError } from './http.js'
 
 const distDir = fileURLToPath(new URL('../dist/', import.meta.url))
 
 // options.serveSite: also serve the built site from dist/ (only with `npm start`).
 export function createApp(db, { serveSite = false } = {}) {
-  ensureDemoAccount(db)
   const app = express()
   app.use(express.json({ limit: '100kb' }))
 
   app.get('/api/health', (req, res) => res.json({ ok: true }))
   app.use('/api/auth', authRouter(db))
   app.use('/api/collection', collectionRouter(db))
-  app.use('/api/objects', objectsRouter())
+  app.use('/api/objects', objectsRouter(db))
 
   // Any other /api address does not exist.
   app.use('/api', (req, res) => sendError(res, 404, 'notFound'))

@@ -50,7 +50,7 @@ These are the paths the prototype must support end to end.
 - **`?pseudo`** at the end of any address (for example `/lab?pseudo`) makes all text about 30% longer, roughly French length. Nothing should overflow or get cut off.
 - **CRT effects**: the switch in the footer turns the scanlines and screen glow on and off.
 - **Reduced motion**: in Chrome DevTools, open ⋮ → _More tools_ → _Rendering_ → _Emulate CSS prefers-reduced-motion: reduce_. The site should stay complete and calm, with no start-up sequence and no pinned story.
-- **Resetting your data**: accounts and collections live in `server/data/db.json`. Stop the API, delete that file, and start it again (the demo account comes back). The browser only keeps the session token and objects saved while signed out (`relik:*` keys in DevTools → _Application_ → _Local Storage_).
+- **Resetting your data**: accounts, collections and the archive live in an SQLite database, `server/data/relik.sqlite`. `npm run db:reset` erases every account and collection, then fills in the archive and the demo account again. It works while the API is running. The browser only keeps the session token and objects saved while signed out (`relik:*` keys in DevTools → _Application_ → _Local Storage_).
 
 ## 5. Automated checks
 
@@ -93,8 +93,9 @@ Then open a Pull Request on GitHub.
 | Photo credits                          | `src/data/credits.js` (shown on `/credits`)    |
 | Decision Lab maths                     | `src/lab/model.js` (tested in `model.test.js`) |
 | The API (accounts, collections)        | `server/` (tested in `server/server.test.js`)  |
+| The database (tables, queries)         | `server/migrations/`, `server/repositories/`   |
 | Design tokens (colours, type, spacing) | `src/styles/tokens.css`                        |
-| How the parts fit together             | `docs/ARCHITECTURE.md`                         |
+| How the parts fit together             | `docs/ARCHITECTURE.md`, `docs/DATABASE.md`     |
 
 ## House rules
 

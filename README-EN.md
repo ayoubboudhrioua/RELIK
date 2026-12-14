@@ -32,7 +32,7 @@ Visitors can also create an account and keep their own collection of objects.
 | Styling | **CSS Modules** + CSS variables | Class names stay local to each component. The visual identity from Objective 2 (colors, typefaces, spacing) is centralized in `src/styles/tokens.css`. |
 | Animation | **GSAP** + **Lenis** | Boot sequence, scrolling Walkman story, reveal-on-scroll effects. Everything is disabled when the system asks for reduced motion (`prefers-reduced-motion`). |
 | Backend | **Node.js** + **Express 5** | The same language (JavaScript) in the browser and on the server. Express is enough for a small REST API and is easy to read. The server reuses the frontend's validation (`validation.js`) and search (`archiveQuery.js`) code. |
-| Data | **JSON** file (`server/data/db.json`) | Sufficient for a prototype: no database to install. The `server/db.js` module could be replaced by SQLite or MongoDB without changing the routes. |
+| Data | **SQLite** with **better-sqlite3** | A real SQL database (foreign keys, constraints, transactions) in a single file, `server/data/relik.sqlite`, with no server to install. It holds the accounts, sessions, archive objects and collections. Schema and reasons in [`docs/DATABASE.md`](docs/DATABASE.md). |
 | Tests | **Vitest** + **Playwright** | Unit tests and API tests; full user journeys in Chrome, Firefox, Safari (WebKit) and on mobile. |
 
 **Why React rather than Angular or Vue?** Angular imposes more structure (TypeScript, modules,
@@ -56,7 +56,8 @@ for its ecosystem (React Router, `@gsap/react`, Vitest) and the abundance of its
 
 - **Dynamic forms**: errors under each field, an error summary that receives focus, a "loading"
   state during the server call, server-returned errors displayed in the right place.
-- **Data managed by a REST API**: accounts, sessions and collections are stored on the server.
+- **Data managed by a REST API**: accounts, sessions, collections and archive objects are stored in the
+  server's SQLite database.
   An object saved while not signed in waits in the browser and joins the collection on sign-in.
 - **State management**: `AuthProvider` and `CollectionProvider` (Context + hooks) share the session
   and the collection with all pages.
@@ -79,6 +80,9 @@ npm run dev:all
 - Site: <http://localhost:5173>
 - API: <http://localhost:3001/api/health> should respond `{"ok":true}`
 
+On first start, the API creates the database `server/data/relik.sqlite` and fills it by itself (archive
+objects and demo account). There is nothing else to install.
+
 `npm run dev:all` launches the site (Vite) and the API (Express) together. You can also launch them in
 two separate terminals: `npm run dev` and `npm run server`.
 
@@ -100,13 +104,18 @@ In development, use port **5173**: port 3001 then only serves the API.
 | `npm run dev:all` | Site + API in development |
 | `npm run dev` | Site only (Vite, port 5173) |
 | `npm run server` | API only (Express, port 3001), restarts on every change |
+| `npm run db:seed` | Creates the database if needed, then adds or updates the archive objects (also done at every start) |
+| `npm run db:reset` | Empties the database, accounts included, then fills it again |
 | `npm run build` | Production build into `dist/` |
 | `npm start` | Builds the site, then serves the API and the site on port 3001 |
 | `npm run test` | Unit tests and API tests (Vitest) |
 | `npm run test:e2e` | Browser journeys (Playwright) |
 
-To start again from an empty database, delete `server/data/db.json` (the file is recreated on startup,
-with the demo account).
+To start again from a new database, run `npm run db:reset`: **every account and collection is erased**, then
+the archive and the demo account are created again.
+
+If an old `server/data/db.json` file (first version of the project) is present, its accounts, sessions and
+collections are imported on startup, then the file is renamed `db.json.imported`.
 
 ## 4. REST API
 
@@ -130,7 +139,10 @@ All addresses start with `/api`. Routes marked 🔒 require the header
 | DELETE | `/api/collection/:id` 🔒 | | `204` · `404` |
 | DELETE | `/api/collection/objects/:objectId` 🔒 | | `204` |
 
-Passwords are hashed with _scrypt_ (`node:crypto` module) and are never stored in plain text.
+Passwords are hashed with _scrypt_ (`node:crypto` module) and are never stored in plain text. The
+database only keeps the SHA-256 hash of session tokens, which expire after 30 days (`401` from then on).
+
+Moving from JSON to SQLite changed neither the addresses, nor the responses, nor the error codes.
 
 Example:
 
@@ -143,7 +155,7 @@ curl -X POST http://localhost:3001/api/auth/login \
 ## 5. Tests
 
 ```bash
-npm run test                                   # 63 tests: Lab model, services, API, search, data
+npm run test                                   # 91 tests: Lab model, services, API, database, search
 npx playwright install chromium firefox webkit # once only
 npm run test:e2e                               # journeys A, B, C + edge cases
 ```
@@ -166,8 +178,14 @@ server/            Express API
   index.js         startup (options --port, --db, --fresh, --site)
   app.js           Express app: /api routes, built site, errors
   routes/          auth.js, collection.js, objects.js
-  db.js            JSON database (server/data/db.json, not in Git)
-  items.js, seed.js, passwords.js, demo.js
+  db.js            opens the SQLite database (server/data/relik.sqlite, not in Git)
+  migrations/      versioned SQL schema (001_init.sql)
+  migrate.js       applies the missing migrations
+  repositories/    every SQL query (users, sessions, objects, collections)
+  seed.js, demo.js filling in: archive and demo account
+  import-json.js   one-time import of the old db.json
+  manage-db.js     db:seed and db:reset commands
+  items.js, passwords.js, http.js, options.js, seed-data.js
 src/
   app/             providers, routes, layout
   routes/          one folder per page
@@ -179,12 +197,12 @@ src/
   hooks/           shared React hooks (useAuth, useCollection, useForm…)
   styles/          design token variables and global styles
 e2e/               Playwright tests
-docs/              ARCHITECTURE.md, DESIGN.md, PRODUCT.md
+docs/              ARCHITECTURE.md, DATABASE.md, DESIGN.md, PRODUCT.md
 public/            fonts, images, favicon
 ```
 
-The detailed workings are described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
-[`GETTING_STARTED.md`](GETTING_STARTED.md).
+The detailed workings are described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+[`docs/DATABASE.md`](docs/DATABASE.md) and [`GETTING_STARTED.md`](GETTING_STARTED.md).
 
 ## 7. Team organization
 
@@ -197,15 +215,16 @@ The detailed workings are described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTUR
 - The archive data is demo data. Fictional elements (conditions, stories in the sample collection)
   carry the **Sample** label.
 - The Decision Lab results are illustrative: they are neither repair expertise nor a value estimate.
-- Security remains that of a course project: no HTTPS locally, a simple session token, a JSON
-  database. Do not use a real password.
+- Security remains that of a course project: no HTTPS locally, no limit on sign-in attempts,
+  an unencrypted database. Do not use a real password.
+- SQLite suits a single server. Several servers would need a database such as PostgreSQL.
 - Password reset is simulated: no email is sent.
 
 ## 9. Possible future work
 
 French translation of the interface (`src/content/fr.js`), undo after deleting an object, complete
-Logbooks for more objects, user photo uploads, QR codes linking to records, SQLite or MongoDB
-database, online deployment.
+Logbooks for more objects, user photo uploads, QR codes linking to records, online
+deployment.
 
 ## Credits
 

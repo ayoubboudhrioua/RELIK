@@ -95,7 +95,9 @@ describe('auth', () => {
 
   it('never stores the password as typed, on the server or in the browser', async () => {
     await register(visitor)
-    expect(JSON.stringify(db.data)).not.toContain('cassette79')
+    const users = db.prepare('SELECT * FROM users').all()
+    expect(users.map((user) => user.email)).toContain('amine@example.com')
+    expect(JSON.stringify(users)).not.toContain('cassette79')
     expect(JSON.stringify(localStorage.map ? [...localStorage.map] : [])).not.toContain('cassette79')
   })
 
@@ -126,7 +128,7 @@ describe('auth', () => {
 
   it('forgets a session the server no longer knows', async () => {
     await register(visitor)
-    db.data.sessions = {}
+    db.prepare('DELETE FROM sessions').run()
     expect(await checkSession()).toBeNull()
     expect(getSession()).toBeNull()
   })

@@ -22,9 +22,16 @@ npm start        # builds, then one server on http://localhost:3001: the API and
 | `routes/auth.js`          | `/api/auth`: register, login, logout, me, reset; `requireUser` middleware (Bearer token)           |
 | `routes/collection.js`    | `/api/collection`: list, add, edit, delete, save or unsave an archive object                       |
 | `routes/objects.js`       | `/api/objects`: the archive, read-only, filtered with `src/data/archiveQuery.js`                   |
-| `db.js`                   | The JSON-file database (`server/data/db.json`, not in Git): `users`, `sessions`, `collections`     |
-| `items.js`, `seed.js`     | Building and editing collection items; the archive data from `src/data/relik-seed-data.json`       |
-| `passwords.js`, `demo.js` | scrypt password hashing; the demo account created at start-up                                      |
+| `db.js`                   | Opens the SQLite database (`server/data/relik.sqlite`, not in Git): migrate, import, seed          |
+| `migrations/`, `migrate.js` | The versioned schema, and the code that applies each file once                                   |
+| `repositories/`           | **Every SQL query**, as plain functions: `users`, `sessions`, `objects`, `collections`             |
+| `seed.js`, `seed-data.js` | Copies the archive from `src/data/relik-seed-data.json` into the database at every start           |
+| `import-json.js`          | One-time import of `db.json`, the file used before SQLite                                          |
+| `manage-db.js`, `options.js` | `npm run db:seed` / `db:reset`; the `--db` option shared with `index.js`                        |
+| `items.js`                | Building and editing collection items, without Express or SQL                                      |
+| `passwords.js`, `demo.js` | scrypt password hashing; the demo account and its sample collection                                |
+
+Routes never contain SQL: they call the repositories, which only use parameterized queries. The tables and the reasons behind them are in [`DATABASE.md`](DATABASE.md).
 
 The server reuses `src/services/validation.js` and `src/data/archiveQuery.js`, so the browser and the server check forms and search the archive with the same code.
 
@@ -53,7 +60,8 @@ Each component folder holds `Component.jsx` and `Component.module.css`. CSS Modu
 src/data/relik-seed-data.json ──► data/objects.js ──► routes and components
 content/en.js ─────────────────────────────────────► every visible string
 
-route ──► hook (useAuth / useCollection) ──► service ──► api.js ──fetch /api──► server/routes ──► server/data/db.json
+route ──► hook (useAuth / useCollection) ──► service ──► api.js ──fetch /api──► server/routes ──► server/repositories ──► relik.sqlite
+src/data/relik-seed-data.json ──► server/seed.js (at start-up) ──► relik.sqlite
 route ──► lab/model.js (pure function) ──► LedMeter, ranks, fit words
 ```
 
