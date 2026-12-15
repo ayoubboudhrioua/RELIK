@@ -11,7 +11,7 @@ oubliés : baladeurs cassette, premiers ordinateurs, consoles, appareils photo, 
 Le site réunit deux idées :
 
 - **Une archive** : chaque objet possède une fiche documentée, son _Logbook_ (photo, période, fabricant,
-  histoire, état).
+  histoire, état). Elle compte 40 objets, de 1963 à 2015.
 - **Un laboratoire de décision (Decision Lab)** : une simulation pédagogique de l'avenir possible d'un
   appareil ancien : réparer, réemployer, donner, conserver, récupérer des pièces ou recycler.
 
@@ -114,6 +114,7 @@ En développement, utiliser le port **5173** : le port 3001 ne sert alors que l'
 | `npm run lint` | Vérifie le code avec ESLint (`eslint.config.js`) |
 | `npm run format` | Met tout le code en forme avec Prettier (`npm run format:check` vérifie seulement) |
 | `npm run images` | Compresse les photos de `public/images` et met à jour leurs dimensions (`tools/optimise-images.mjs`) |
+| `npm run cut-out` | Retire le fond uni d'une photo et l'enregistre en WebP transparent (`tools/cut-out.mjs`, options en tête du fichier) |
 
 Pour repartir d'une base neuve, lancer `npm run db:reset` : **tous les comptes et toutes les collections sont
 effacés**, puis l'archive et le compte de démonstration sont recréés.
@@ -159,7 +160,7 @@ curl -X POST http://localhost:3001/api/auth/login \
 ## 5. Tests
 
 ```bash
-npm run test                                   # 91 tests : modèle du Lab, services, API, base de données, recherche
+npm run test                                   # 95 tests : modèle du Lab, services, API, base de données, recherche
 npx playwright install chromium firefox webkit # une seule fois
 npm run test:e2e                               # parcours A, B, C + cas limites
 ```
@@ -201,8 +202,8 @@ src/
   hooks/           hooks React partagés (useAuth, useCollection, useForm…)
   styles/          variables de la charte graphique et styles globaux
 e2e/               tests Playwright
-tools/             optimise-images.mjs (npm run images)
-docs/              ARCHITECTURE.md, DATABASE.md, DESIGN.md, PRODUCT.md
+tools/             optimise-images.mjs (npm run images), cut-out.mjs (npm run cut-out)
+docs/              ARCHITECTURE.md, DATABASE.md, DESIGN.md, PRODUCT.md, SOURCES.md
 public/            polices, images, favicon
 ```
 
@@ -219,6 +220,9 @@ Le fonctionnement détaillé est décrit dans [`docs/ARCHITECTURE.md`](docs/ARCH
 
 - Les données de l'archive sont des données de démonstration. Les éléments fictifs (états, histoires de
   la collection d'exemple) portent l'étiquette **Sample**.
+- Quatre objets ont un Logbook complet : Walkman TPS-L2, PlayStation 2, Nintendo DS et iPod classic. Les
+  autres ont une fiche courte.
+- Les sources des objets ajoutés (nᵒˢ 019 à 040) sont listées dans [`docs/SOURCES.md`](docs/SOURCES.md).
 - Les résultats du Decision Lab sont illustratifs : ce n'est ni une expertise de réparation ni une
   estimation de valeur.
 - La sécurité reste celle d'un projet de cours : pas de HTTPS en local, pas de limite au nombre
@@ -229,7 +233,7 @@ Le fonctionnement détaillé est décrit dans [`docs/ARCHITECTURE.md`](docs/ARCH
 ## 9. Évolutions possibles
 
 Traduction française de l'interface (`src/content/fr.js`), annulation après suppression d'un objet,
-Logbooks complets pour plus d'objets, ajout de photos par les utilisateurs, QR codes vers les fiches,
+Logbooks complets pour les 36 autres objets, ajout de photos par les utilisateurs, QR codes vers les fiches,
 communication entre les utilisateurs pour se négocier entre eux 
 
 ## Crédits

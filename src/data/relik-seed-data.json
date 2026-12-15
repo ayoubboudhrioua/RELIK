@@ -9,7 +9,8 @@
     { "id": "70s", "label": "1960s–70s", "from": 1960, "to": 1979 },
     { "id": "80s", "label": "1980s", "from": 1980, "to": 1989 },
     { "id": "90s", "label": "1990s", "from": 1990, "to": 1999 },
-    { "id": "00s", "label": "2000s", "from": 2000, "to": 2009 }
+    { "id": "00s", "label": "2000s", "from": 2000, "to": 2009 },
+    { "id": "10s", "label": "2010s", "from": 2010, "to": 2019 }
   ],
   "objects": [
     {
@@ -229,6 +230,276 @@
       "image": "objects/handycam.webp",
       "story": "A camcorder for Video8 tape that fitted in one hand.",
       "sampleCondition": "Untested"
+    },
+    {
+      "id": "playstation-2",
+      "accession": "RLK·2000·019",
+      "name": "PlayStation 2",
+      "maker": "Sony",
+      "year": 2000,
+      "yearLabel": "2000",
+      "category": "Gaming",
+      "image": "objects/ps2.webp",
+      "altImage": "objects/ps2-front.webp",
+      "story": "It played the first PlayStation's discs and films on DVD, and became the best-selling console of all time.",
+      "sampleCondition": "Plays DVDs · controller stick loose",
+      "hasFullLogbook": true
+    },
+    {
+      "id": "xbox",
+      "accession": "RLK·2001·020",
+      "name": "Xbox",
+      "maker": "Microsoft",
+      "year": 2001,
+      "yearLabel": "2001",
+      "category": "Gaming",
+      "image": "objects/xbox.webp",
+      "story": "The first console with a hard disk built in, and a network port ready for online play.",
+      "sampleCondition": "Works · disc tray sticks"
+    },
+    {
+      "id": "gamecube",
+      "accession": "RLK·2001·021",
+      "name": "GameCube",
+      "maker": "Nintendo",
+      "year": 2001,
+      "yearLabel": "2001",
+      "category": "Gaming",
+      "image": "objects/gamecube.webp",
+      "story": "Nintendo's first console to read optical discs instead of cartridges.",
+      "sampleCondition": "Works · one controller port loose"
+    },
+    {
+      "id": "roomba",
+      "accession": "RLK·2002·022",
+      "name": "Roomba",
+      "maker": "iRobot",
+      "year": 2002,
+      "yearLabel": "2002",
+      "category": "Other electronics",
+      "image": "objects/roomba.webp",
+      "story": "A vacuum cleaner that steered itself. Its three buttons asked only for the size of the room.",
+      "sampleCondition": "Moves · battery holds ten minutes"
+    },
+    {
+      "id": "nintendo-ds",
+      "accession": "RLK·2004·023",
+      "name": "Nintendo DS",
+      "maker": "Nintendo",
+      "year": 2004,
+      "yearLabel": "2004",
+      "category": "Gaming",
+      "image": "objects/ds.webp",
+      "altImage": "objects/ds-closed.webp",
+      "story": "Two screens in a folding case, and the lower one answered to touch.",
+      "sampleCondition": "Works · touchscreen scratched",
+      "hasFullLogbook": true
+    },
+    {
+      "id": "psp-1000",
+      "accession": "RLK·2004·024",
+      "name": "PSP-1000",
+      "maker": "Sony",
+      "year": 2004,
+      "yearLabel": "2004",
+      "category": "Gaming",
+      "image": "objects/psp.webp",
+      "story": "The first PlayStation to fit in two hands, with games and films on its own small optical disc.",
+      "sampleCondition": "Works · battery removed"
+    },
+    {
+      "id": "razr-v3",
+      "accession": "RLK·2004·025",
+      "name": "RAZR V3",
+      "maker": "Motorola",
+      "year": 2004,
+      "yearLabel": "2004",
+      "category": "Other electronics",
+      "image": "objects/razr.webp",
+      "story": "A strikingly thin flip phone, its keypad made from a single sheet of metal.",
+      "sampleCondition": "Powers on · hinge loose"
+    },
+    {
+      "id": "xbox-360",
+      "accession": "RLK·2005·026",
+      "name": "Xbox 360",
+      "maker": "Microsoft",
+      "year": 2005,
+      "yearLabel": "2005",
+      "category": "Gaming",
+      "image": "objects/xbox-360.webp",
+      "story": "Three red lights around the power button meant a hardware failure. Owners called it the Red Ring of Death.",
+      "sampleCondition": "Works · repaired once"
+    },
+    {
+      "id": "guitar-hero-controller",
+      "accession": "RLK·2005·027",
+      "name": "Guitar Hero controller",
+      "maker": "RedOctane",
+      "year": 2005,
+      "yearLabel": "2005",
+      "category": "Gaming",
+      "image": "objects/guitar-hero.webp",
+      "story": "A three-quarter-size copy of a Gibson SG, with five coloured buttons where the strings would be.",
+      "sampleCondition": "Strums · green button sticks"
+    },
+    {
+      "id": "ipod-shuffle",
+      "accession": "RLK·2005·028",
+      "name": "iPod shuffle (1st generation)",
+      "maker": "Apple",
+      "year": 2005,
+      "yearLabel": "2005",
+      "category": "Audio",
+      "image": "objects/ipod-shuffle.webp",
+      "story": "No screen at all: it played your songs in order, or shuffled them.",
+      "sampleCondition": "Plays · cap missing"
+    },
+    {
+      "id": "palm-tx",
+      "accession": "RLK·2005·029",
+      "name": "Palm TX",
+      "maker": "Palm",
+      "year": 2005,
+      "yearLabel": "2005",
+      "category": "Computing",
+      "image": "objects/palm-tx.webp",
+      "story": "A pocket diary that could also reach the web over Wi-Fi, one stylus tap at a time.",
+      "sampleCondition": "Works · stylus replaced"
+    },
+    {
+      "id": "nabaztag",
+      "accession": "RLK·2005·030",
+      "name": "Nabaztag",
+      "maker": "Violet",
+      "year": 2005,
+      "yearLabel": "2005",
+      "category": "Other electronics",
+      "image": "objects/nabaztag.webp",
+      "story": "A rabbit on the home Wi-Fi that read messages aloud and moved its ears. Its name is Armenian for hare.",
+      "sampleCondition": "Lights up · service closed"
+    },
+    {
+      "id": "wii",
+      "accession": "RLK·2006·031",
+      "name": "Wii",
+      "maker": "Nintendo",
+      "year": 2006,
+      "yearLabel": "2006",
+      "category": "Gaming",
+      "image": "objects/wii.webp",
+      "story": "Its remote sensed movement, so a swing of the arm became a swing in the game.",
+      "sampleCondition": "Works · sensor bar missing"
+    },
+    {
+      "id": "playstation-3",
+      "accession": "RLK·2006·032",
+      "name": "PlayStation 3",
+      "maker": "Sony",
+      "year": 2006,
+      "yearLabel": "2006",
+      "category": "Gaming",
+      "image": "objects/ps3.webp",
+      "story": "The first console built around Blu-ray discs. Early models could still play PlayStation 2 games.",
+      "sampleCondition": "Powers on · fan very loud"
+    },
+    {
+      "id": "ipod-classic",
+      "accession": "RLK·2007·033",
+      "name": "iPod classic",
+      "maker": "Apple",
+      "year": 2007,
+      "yearLabel": "2007",
+      "category": "Audio",
+      "image": "objects/ipod-classic.webp",
+      "altImage": "objects/ipod-classic-worn.webp",
+      "story": "The iPod gained the word “classic” in 2007, and kept its hard drive and its click wheel to the end.",
+      "sampleCondition": "Plays · hard drive clicks",
+      "hasFullLogbook": true
+    },
+    {
+      "id": "kinect",
+      "accession": "RLK·2010·034",
+      "name": "Kinect for Xbox 360",
+      "maker": "Microsoft",
+      "year": 2010,
+      "yearLabel": "2010",
+      "category": "Gaming",
+      "image": "objects/kinect.webp",
+      "story": "Depth sensing and microphones, and no controller to hold: the player's body did the work.",
+      "sampleCondition": "Works · needs its own adapter"
+    },
+    {
+      "id": "ipad",
+      "accession": "RLK·2010·035",
+      "name": "iPad (1st generation)",
+      "maker": "Apple",
+      "year": 2010,
+      "yearLabel": "2010",
+      "category": "Computing",
+      "image": "objects/ipad.webp",
+      "story": "A 9.7-inch touchscreen with one button below it. The first model was sold for less than a year.",
+      "sampleCondition": "Works · stuck on an old system"
+    },
+    {
+      "id": "nintendo-3ds",
+      "accession": "RLK·2011·036",
+      "name": "Nintendo 3DS",
+      "maker": "Nintendo",
+      "year": 2011,
+      "yearLabel": "2011",
+      "category": "Gaming",
+      "image": "objects/3ds.webp",
+      "story": "Its upper screen showed depth without any glasses.",
+      "sampleCondition": "Works · circle pad worn"
+    },
+    {
+      "id": "ps-vita",
+      "accession": "RLK·2011·037",
+      "name": "PlayStation Vita",
+      "maker": "Sony",
+      "year": 2011,
+      "yearLabel": "2011",
+      "category": "Gaming",
+      "image": "objects/ps-vita.webp",
+      "story": "A touchscreen in front and a touchpad behind. Production ended in 2019.",
+      "sampleCondition": "Works · memory card missing"
+    },
+    {
+      "id": "wii-u",
+      "accession": "RLK·2012·038",
+      "name": "Wii U",
+      "maker": "Nintendo",
+      "year": 2012,
+      "yearLabel": "2012",
+      "category": "Gaming",
+      "image": "objects/wii-u.webp",
+      "story": "Its controller carried a second screen, so some games could be played with the television off.",
+      "sampleCondition": "Works · GamePad battery weak"
+    },
+    {
+      "id": "ouya",
+      "accession": "RLK·2013·039",
+      "name": "OUYA",
+      "maker": "Ouya Inc.",
+      "year": 2013,
+      "yearLabel": "2013",
+      "category": "Gaming",
+      "image": "objects/ouya.webp",
+      "story": "A small Android console paid for by its future players on Kickstarter. It was discontinued in 2015.",
+      "sampleCondition": "Powers on · store closed"
+    },
+    {
+      "id": "chromecast-2",
+      "accession": "RLK·2015·040",
+      "name": "Chromecast (2nd generation)",
+      "maker": "Google",
+      "year": 2015,
+      "yearLabel": "2015",
+      "category": "Other electronics",
+      "image": "objects/chromecast.webp",
+      "story": "A small disc on a short HDMI cable that let a phone choose what the television played.",
+      "sampleCondition": "Works · power supply missing"
     }
   ],
   "homeSelection": [
@@ -280,66 +551,348 @@
       "photo": "photographs/walkman-teardown.webp"
     }
   ],
-  "walkmanLogbook": {
-    "specifications": [
-      ["Model", "TPS-L2"],
-      ["Maker", "Sony Corporation"],
-      ["Released", "1 July 1979, Japan"],
-      ["Launch price", "¥33,000 (verify)"],
-      ["Format", "Compact Cassette, stereo playback only (no recording, no speaker)"],
-      ["Outputs", "Two 3.5 mm headphone jacks, marked A and B"],
-      ["Controls", "Play, stop/eject, fast forward, rewind; orange Hotline button with built-in microphone"],
-      ["Power", "Two AA batteries or an external adapter"],
-      ["Headphones", "Sony MDR-3L2, orange foam pads"],
-      ["Also sold as", "Soundabout (USA), Stowaway (UK), Freestyle (Sweden)"]
-    ],
-    "originalUses": [
-      ["Walking and commuting", "Music left the living room: in the street, on the bus, on a run."],
-      ["Sharing a tape", "Jack A and jack B let two people listen to the same cassette."],
-      ["Talking over music", "The Hotline button lowered the volume and opened a microphone."]
-    ],
-    "preservation": [
-      ["Batteries", "Take them out: old batteries leak and corrode the contacts."],
-      ["Belts", "Expect to replace them: rubber drive belts soften and turn sticky with age."],
-      ["Heads", "Clean the tape path: head, capstan and pinch roller with isopropyl alcohol on a cotton swab."],
-      ["Storage", "Cool, dry, away from magnets: heat warps plastic and magnets damage tapes."]
-    ],
-    "modelTimeline": [
-      ["1979", "On sale in Japan, 1 July"],
-      ["1980", "Exported under other names"],
-      ["1984", "Discman D-50 brings CDs outdoors"],
-      ["2010", "Cassette Walkman production ends in Japan"]
-    ],
-    "sample": {
-      "condition": {
-        "level": 4,
-        "word": "Good",
-        "notes": [
-          ["Mechanism", "Plays, correct speed"],
-          ["Audio", "Both channels clean; slight hiss on jack B"],
-          ["Casing", "Light scuffs on the aluminium side"],
-          ["Battery door", "Present, latch intact"],
-          ["Hotline", "Microphone works intermittently"]
-        ]
+  "logbooks": {
+    "walkman-tps-l2": {
+      "specifications": [
+        ["Model", "TPS-L2"],
+        ["Maker", "Sony Corporation"],
+        ["Released", "1 July 1979, Japan"],
+        ["Launch price", "¥33,000 (verify)"],
+        ["Format", "Compact Cassette, stereo playback only (no recording, no speaker)"],
+        ["Outputs", "Two 3.5 mm headphone jacks, marked A and B"],
+        ["Controls", "Play, stop/eject, fast forward, rewind; orange Hotline button with built-in microphone"],
+        ["Power", "Two AA batteries or an external adapter"],
+        ["Headphones", "Sony MDR-3L2, orange foam pads"],
+        ["Also sold as", "Soundabout (USA), Stowaway (UK), Freestyle (Sweden)"]
+      ],
+      "originalUses": [
+        ["Walking and commuting", "Music left the living room: in the street, on the bus, on a run."],
+        ["Sharing a tape", "Jack A and jack B let two people listen to the same cassette."],
+        ["Talking over music", "The Hotline button lowered the volume and opened a microphone."]
+      ],
+      "preservation": [
+        ["Batteries", "Take them out: old batteries leak and corrode the contacts."],
+        ["Belts", "Expect to replace them: rubber drive belts soften and turn sticky with age."],
+        ["Heads", "Clean the tape path: head, capstan and pinch roller with isopropyl alcohol on a cotton swab."],
+        ["Storage", "Cool, dry, away from magnets: heat warps plastic and magnets damage tapes."]
+      ],
+      "figure": { "src": "photographs/walkman-teardown.webp", "caption": "Worth keeping, worth writing down." },
+      "modelTimeline": [
+        ["1979", "On sale in Japan, 1 July"],
+        ["1980", "Exported under other names"],
+        ["1984", "Discman D-50 brings CDs outdoors"],
+        ["2010", "Cassette Walkman production ends in Japan"]
+      ],
+      "sample": {
+        "condition": {
+          "level": 4,
+          "word": "Good",
+          "notes": [
+            ["Mechanism", "Plays, correct speed"],
+            ["Audio", "Both channels clean; slight hiss on jack B"],
+            ["Casing", "Light scuffs on the aluminium side"],
+            ["Battery door", "Present, latch intact"],
+            ["Hotline", "Microphone works intermittently"]
+          ]
+        },
+        "repairLog": [
+          ["Mar 2019", "Battery contacts cleaned of corrosion", "By the owner"],
+          ["Nov 2024", "Drive belt replaced; speed checked against a test tape", "At a repair café, by a volunteer"],
+          ["Feb 2026", "Heads and pinch roller cleaned", "By the owner"]
+        ],
+        "objectTimeline": [
+          ["1987", "Bought second-hand"],
+          ["2019", "Found in a drawer, contacts cleaned"],
+          ["2024", "Belt replaced at a repair café"],
+          ["2026", "Logbook opened on RELIK"]
+        ],
+        "memory": "Bought second-hand in 1987. It played the same two tapes all summer, and the second jack meant my brother never had to ask."
       },
-      "repairLog": [
-        ["Mar 2019", "Battery contacts cleaned of corrosion", "By the owner"],
-        ["Nov 2024", "Drive belt replaced; speed checked against a test tape", "At a repair café, by a volunteer"],
-        ["Feb 2026", "Heads and pinch roller cleaned", "By the owner"]
-      ],
-      "objectTimeline": [
-        ["1987", "Bought second-hand"],
-        ["2019", "Found in a drawer, contacts cleaned"],
-        ["2024", "Belt replaced at a repair café"],
-        ["2026", "Logbook opened on RELIK"]
-      ],
-      "memory": "Bought second-hand in 1987. It played the same two tapes all summer, and the second jack meant my brother never had to ask."
+      "related": ["compact-cassette", "discman-d-50", "minidisc", "rio-pmp300"],
+      "photoCredits": {
+        "objects/walkman.webp": "Binarysequence, CC BY-SA 4.0",
+        "objects/walkman-side.webp": "Anna Gerdén, CC BY-SA 3.0",
+        "photographs/walkman-teardown.webp": "Dave Jones, CC BY 2.0"
+      }
     },
-    "related": ["compact-cassette", "discman-d-50", "minidisc", "rio-pmp300"],
-    "photoCredits": {
-      "objects/walkman.webp": "Binarysequence, CC BY-SA 4.0",
-      "objects/walkman-side.webp": "Anna Gerdén, CC BY-SA 3.0",
-      "photographs/walkman-teardown.webp": "Dave Jones, CC BY 2.0"
+    "playstation-2": {
+      "specifications": [
+        ["Model", "SCPH-30001 (the one in the photographs)"],
+        ["Maker", "Sony Computer Entertainment"],
+        ["Released", "4 March 2000, Japan"],
+        ["Launch price", "¥39,800"],
+        ["Discs", "DVD and CD: its own games, almost all PlayStation games, films and audio CDs"],
+        ["Processor", "Emotion Engine, made with Toshiba, 294.9 MHz"],
+        ["Memory", "32 MB, plus 4 MB for video"],
+        ["Controller", "DualShock 2, with pressure-sensitive buttons"],
+        ["Saved games", "8 MB memory card"],
+        ["Connections", "Two USB ports, one i.LINK port, expansion bay at the back"]
+      ],
+      "context": [
+        {
+          "chapter": 1,
+          "phase": "Invention",
+          "years": "2000",
+          "title": "A games console that also played films.",
+          "text": "Sony and Toshiba set up a company together to build its processor, the Emotion Engine. The console read DVDs as well as CDs, and accepted almost every game made for the first PlayStation. It went on sale in Japan on 4 March 2000."
+        },
+        {
+          "chapter": 2,
+          "phase": "Popularity",
+          "years": "2000s",
+          "title": "Bought for the films, kept for the games.",
+          "text": "At launch in Japan, the title that sold best was not a game but a DVD of The Matrix. A smaller model followed in 2004. More than 4,000 games came out for it, and no console has sold more."
+        },
+        {
+          "chapter": 3,
+          "phase": "Obsolescence",
+          "years": "2006–2013",
+          "title": "Still made six years after its replacement.",
+          "text": "The PlayStation 3 arrived in November 2006, but Sony kept building the PlayStation 2 until January 2013. Its last game came out in Europe that November."
+        }
+      ],
+      "originalUses": [
+        ["Playing", "New games on DVD, and the old PlayStation collection on the same machine."],
+        ["Watching films", "Separate DVD players were still expensive; this console did the same job for less."],
+        [
+          "Going online",
+          "A network adaptor, fixed in the bay at the back, joined it to a telephone line or a home network."
+        ]
+      ],
+      "preservation": [
+        [
+          "Discs",
+          "Hold them by the edge or the centre hole: fingerprints and smudges often do more harm than scratches."
+        ],
+        ["Laser lens", "If discs stop reading, clean the lens first, with a swab barely damp with rubbing alcohol."],
+        ["Memory card", "Keep it with the console: the saved games are on the card, not in the machine."],
+        ["Repairs", "Sony ended its repair service in Japan in 2018. Keep broken consoles for their parts."]
+      ],
+      "figure": {
+        "src": "photographs/ps2-board.webp",
+        "caption": "The main board of a later model, the SCPH-39001. The silver chip is the Emotion Engine."
+      },
+      "modelTimeline": [
+        ["2000", "On sale in Japan, 4 March"],
+        ["2004", "Smaller model with a built-in network port"],
+        ["2006", "PlayStation 3 goes on sale"],
+        ["2013", "Production ends, 4 January"]
+      ],
+      "sample": {
+        "condition": {
+          "level": 4,
+          "word": "Good",
+          "notes": [
+            ["Disc drive", "Reads DVDs and CDs"],
+            ["Controller", "Left stick loose, drifts to the right"],
+            ["Memory card", "Works, 12 saved games"],
+            ["Casing", "Scratches on the top, one foot missing"],
+            ["Fan", "Clean, slightly noisy"]
+          ]
+        },
+        "repairLog": [
+          ["Aug 2011", "Dust removed from the fan and vents", "By the owner"],
+          ["Mar 2022", "Laser lens cleaned; discs read again", "By the owner"],
+          ["Jan 2026", "Controller opened, stick still loose", "At a repair café, by a volunteer"]
+        ],
+        "objectTimeline": [
+          ["2002", "Birthday present for two sisters"],
+          ["2009", "Moved to the attic in its box"],
+          ["2022", "Back in use after a lens cleaning"],
+          ["2026", "Logbook opened on RELIK"]
+        ],
+        "memory": "We had one console and two controllers, and the loser had to hand hers over. The old memory card still has a race that neither of us ever finished."
+      },
+      "related": ["game-boy", "atari-2600", "xbox", "playstation-3"],
+      "photoCredits": {
+        "objects/ps2.webp": "Evan-Amos, Public domain",
+        "objects/ps2-front.webp": "Evan-Amos, Public domain",
+        "photographs/ps2-board.webp": "TheCreeperAssassin, CC BY-SA 4.0"
+      }
+    },
+    "nintendo-ds": {
+      "specifications": [
+        ["Model", "NTR-001, the original model"],
+        ["Maker", "Nintendo"],
+        ["Released", "21 November 2004, North America"],
+        ["Launch price", "US$149.99"],
+        ["Screens", "Two 3-inch colour screens, 256 × 192 pixels; the lower one is a touchscreen"],
+        ["Controls", "Stylus, cross-shaped pad, four face buttons, two shoulder buttons"],
+        ["Sound", "Stereo speakers and a built-in microphone"],
+        ["Wireless", "Wi-Fi (802.11b), for nearby and online play"],
+        ["Battery", "Rechargeable, up to 10 hours according to Nintendo"],
+        ["Also plays", "Game Boy Advance cartridges"]
+      ],
+      "context": [
+        {
+          "chapter": 1,
+          "phase": "Invention",
+          "years": "2004",
+          "title": "Presented as an experiment.",
+          "text": "Nintendo called it a “third pillar”, next to the Game Boy Advance and the GameCube. It folded shut like the Game Boy Advance SP, and opened on two screens, the lower one sensitive to touch. North America received it first, on 21 November 2004."
+        },
+        {
+          "chapter": 2,
+          "phase": "Popularity",
+          "years": "2006",
+          "title": "The experiment became the family.",
+          "text": "The DS Lite, slimmer and brighter, arrived in 2006 and made up more than 60% of all the DS consoles shipped. Counting every version, 154 million were sold: no Nintendo console did better until the Switch, in 2025."
+        },
+        {
+          "chapter": 3,
+          "phase": "Obsolescence",
+          "years": "2008–2014",
+          "title": "The network left before the machine.",
+          "text": "The DSi dropped the Game Boy Advance slot in 2008, and the Nintendo 3DS took over in 2011. Nintendo closed the online service for most games on 20 May 2014. The cartridges stayed; the distant opponents did not."
+        }
+      ],
+      "originalUses": [
+        [
+          "Writing and drawing",
+          "With PictoChat, people close to each other could send notes and sketches, no game needed."
+        ],
+        ["Talking to a game", "The microphone picked up words, shouts, and even a breath blown at the screen."],
+        ["Keeping older games", "A second slot took the cartridges of the Game Boy Advance."]
+      ],
+      "preservation": [
+        [
+          "Battery",
+          "It can be replaced with a small Phillips screwdriver. Store it about half charged, and check it every three months."
+        ],
+        ["Place", "Somewhere dry, away from direct sun and from very hot or cold rooms."],
+        ["Case", "Keep it closed: folded, the case covers both screens."],
+        ["Online games", "Write down what can no longer be tested: the online service closed in 2014."]
+      ],
+      "figure": {
+        "src": "photographs/ds-board.webp",
+        "caption": "The main board of an original DS. The round pads on each side sit under the buttons."
+      },
+      "modelTimeline": [
+        ["2004", "On sale in North America, 21 November"],
+        ["2006", "DS Lite: slimmer, with brighter screens"],
+        ["2008", "DSi adds cameras, drops the Game Boy Advance slot"],
+        ["2014", "Online service closes, 20 May"]
+      ],
+      "sample": {
+        "condition": {
+          "level": 4,
+          "word": "Good",
+          "notes": [
+            ["Screens", "Both work; the lower one is scratched"],
+            ["Touch", "Accurate after calibration"],
+            ["Buttons", "All respond; left shoulder button is stiff"],
+            ["Battery", "Holds about five hours"],
+            ["Stylus", "Replaced, not the original"]
+          ]
+        },
+        "repairLog": [
+          ["Jun 2013", "Lost stylus replaced", "By the owner"],
+          ["Oct 2021", "Battery replaced", "By the owner"],
+          ["Feb 2026", "Cartridge contacts cleaned", "At a repair café, by a volunteer"]
+        ],
+        "objectTimeline": [
+          ["2005", "Bought with savings"],
+          ["2012", "Given to a younger cousin"],
+          ["2021", "Returned, battery replaced"],
+          ["2026", "Logbook opened on RELIK"]
+        ],
+        "memory": "On the school bus, four of us drew on the same small screen without saying a word. The driver thought we were finally quiet."
+      },
+      "related": ["game-boy", "nintendo-3ds", "psp-1000", "gamecube"],
+      "photoCredits": {
+        "objects/ds.webp": "Evan-Amos, Public domain",
+        "objects/ds-closed.webp": "Mark Gasoline, CC BY-SA 4.0",
+        "photographs/ds-board.webp": "Evan-Amos, Public domain"
+      }
+    },
+    "ipod-classic": {
+      "specifications": [
+        ["Model", "iPod classic, sixth generation"],
+        ["Maker", "Apple"],
+        ["Released", "Introduced on 5 September 2007"],
+        ["Storage", "80 or 160 GB in 2007, 120 GB in 2008, 160 GB in 2009"],
+        ["Drive", "1.8-inch hard drive"],
+        ["Screen", "2.5-inch colour screen, 320 × 240 pixels"],
+        ["Controls", "Click wheel with a centre button"],
+        ["Battery", "Up to 36 hours of music or 6 hours of video, according to Apple"],
+        ["Connection", "USB 2.0"],
+        ["Finish", "Anodised aluminium front, silver or black"]
+      ],
+      "context": [
+        {
+          "chapter": 1,
+          "phase": "Invention",
+          "years": "2001",
+          "title": "A thousand songs in a pocket.",
+          "text": "Apple introduced the first iPod on 23 October 2001, with that promise as its slogan. Its 1.8-inch hard drive was smaller than those of its rivals, and a wheel moved through the lists of songs."
+        },
+        {
+          "chapter": 2,
+          "phase": "Popularity",
+          "years": "2004–2007",
+          "title": "The wheel learned to click.",
+          "text": "In 2004 the buttons moved under a touch-sensitive wheel. Colour, photos and video came next. When the iPod touch appeared in September 2007, the original line received a name of its own: classic."
+        },
+        {
+          "chapter": 3,
+          "phase": "Obsolescence",
+          "years": "2009–2014",
+          "title": "The last of the click wheels.",
+          "text": "The final version, with 160 GB, came out in September 2009. Apple discontinued it on 9 September 2014, almost thirteen years after the first iPod went on sale."
+        }
+      ],
+      "originalUses": [
+        ["Carrying every album", "With 80 GB or more, there was no need to choose what to take."],
+        ["Listening all day", "One charge was meant to last up to 36 hours of music."],
+        ["Watching on the move", "Films and series, on a screen of two and a half inches."]
+      ],
+      "preservation": [
+        ["Battery", "Store it about half charged, and check it every three months."],
+        ["Music", "Copy it before any repair: it lives on a small hard drive with moving parts."],
+        ["Opening it", "Metal clips hold the front panel tightly. Use plastic tools, have spares, and go slowly."],
+        ["Place", "Somewhere dry, away from direct sun and from very hot or cold rooms."]
+      ],
+      "figure": {
+        "src": "photographs/ipod-classic-open.webp",
+        "caption": "An 80 GB iPod classic, opened: the hard drive on the left, the battery on the right."
+      },
+      "modelTimeline": [
+        ["2001", "First iPod on sale, 10 November"],
+        ["2004", "The click wheel arrives"],
+        ["2007", "The name “classic”, 5 September"],
+        ["2014", "Discontinued, 9 September"]
+      ],
+      "sample": {
+        "condition": {
+          "level": 3,
+          "word": "Fair",
+          "notes": [
+            ["Drive", "Clicks when it starts, then plays"],
+            ["Audio", "Both channels clean"],
+            ["Click wheel", "Responds, worn on the left"],
+            ["Screen", "Fine scratches, no dead pixels"],
+            ["Battery", "Holds about six hours"]
+          ]
+        },
+        "repairLog": [
+          ["Nov 2015", "Headphone socket cleaned", "By the owner"],
+          ["May 2023", "Battery replaced", "At a repair café, by a volunteer"],
+          ["Mar 2026", "Music copied to a computer; drive still clicks", "By the owner"]
+        ],
+        "objectTimeline": [
+          ["2008", "Bought for a long train journey"],
+          ["2016", "Left in a coat pocket for seven years"],
+          ["2023", "Found, battery replaced"],
+          ["2026", "Logbook opened on RELIK"]
+        ],
+        "memory": "My father filled it with his records, one evening at a time. He is the one who chose the order, and I have never shuffled it."
+      },
+      "related": ["walkman-tps-l2", "discman-d-50", "rio-pmp300", "ipod-shuffle"],
+      "photoCredits": {
+        "objects/ipod-classic.webp": "Evan-Amos, Public domain",
+        "objects/ipod-classic-worn.webp": "Raimond Spekking, CC BY-SA 4.0",
+        "photographs/ipod-classic-open.webp": "Raimond Spekking, CC BY-SA 4.0"
+      }
     }
   },
   "labPresets": [
@@ -353,7 +906,11 @@
     },
     { "objectId": "nokia-3310", "values": [4, 3, 3, 2], "note": "Works · battery weak" },
     { "objectId": "rio-pmp300", "values": [1, 2, 1, 3], "note": "Does not power on" },
-    { "objectId": "vhs-cassette", "values": [4, 2, 1, 2], "note": "Tape intact · no player" }
+    { "objectId": "vhs-cassette", "values": [4, 2, 1, 2], "note": "Tape intact · no player" },
+    { "objectId": "playstation-2", "values": [4, 3, 4, 4], "note": "Plays DVDs · controller stick loose" },
+    { "objectId": "nintendo-ds", "values": [4, 3, 4, 3], "note": "Works · touchscreen scratched" },
+    { "objectId": "ipod-classic", "values": [2, 3, 4, 4], "note": "Plays · hard drive clicks" },
+    { "objectId": "razr-v3", "values": [3, 2, 1, 3], "note": "Powers on · hinge loose" }
   ],
   "labOutcomes": [
     {

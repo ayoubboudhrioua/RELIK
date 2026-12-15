@@ -11,7 +11,7 @@ cassette players, early computers, consoles, cameras, Minitel, VHS, floppy disks
 The site brings together two ideas:
 
 - **An archive**: every object has a documented record, its _Logbook_ (photo, period, maker,
-  history, condition).
+  history, condition). It holds 40 objects, from 1963 to 2015.
 - **A Decision Lab**: an educational simulation of the possible future of an old device: repair,
   reuse, donate, keep, salvage parts, or recycle.
 
@@ -110,6 +110,8 @@ In development, use port **5173**: port 3001 then only serves the API.
 | `npm start` | Builds the site, then serves the API and the site on port 3001 |
 | `npm run test` | Unit tests and API tests (Vitest) |
 | `npm run test:e2e` | Browser journeys (Playwright) |
+| `npm run images` | Compresses the photos in `public/images` and updates their dimensions (`tools/optimise-images.mjs`) |
+| `npm run cut-out` | Removes the plain background of a photo and saves it as a transparent WebP (`tools/cut-out.mjs`, options at the top of the file) |
 
 To start again from a new database, run `npm run db:reset`: **every account and collection is erased**, then
 the archive and the demo account are created again.
@@ -155,7 +157,7 @@ curl -X POST http://localhost:3001/api/auth/login \
 ## 5. Tests
 
 ```bash
-npm run test                                   # 91 tests: Lab model, services, API, database, search
+npm run test                                   # 95 tests: Lab model, services, API, database, search
 npx playwright install chromium firefox webkit # once only
 npm run test:e2e                               # journeys A, B, C + edge cases
 ```
@@ -197,7 +199,8 @@ src/
   hooks/           shared React hooks (useAuth, useCollection, useForm…)
   styles/          design token variables and global styles
 e2e/               Playwright tests
-docs/              ARCHITECTURE.md, DATABASE.md, DESIGN.md, PRODUCT.md
+tools/             optimise-images.mjs (npm run images), cut-out.mjs (npm run cut-out)
+docs/              ARCHITECTURE.md, DATABASE.md, DESIGN.md, PRODUCT.md, SOURCES.md
 public/            fonts, images, favicon
 ```
 
@@ -223,7 +226,7 @@ The detailed workings are described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTUR
 ## 9. Possible future work
 
 French translation of the interface (`src/content/fr.js`), undo after deleting an object, complete
-Logbooks for more objects, user photo uploads, QR codes linking to records, online
+Logbooks for the other 36 objects, user photo uploads, QR codes linking to records, online
 deployment.
 
 ## Credits

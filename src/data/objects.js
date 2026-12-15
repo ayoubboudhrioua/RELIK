@@ -8,7 +8,7 @@ export const categories = seed.categories
 export const periods = seed.periods
 export const mission = seed.mission
 
-// Which period (70s, 80s, 90s, 00s) an object belongs to.
+// Which period (70s, 80s, 90s, 00s, 10s) an object belongs to.
 export function periodOf(object) {
   const match = periods.find((p) => object.year >= p.from && object.year <= p.to)
   return match ? match.id : null
@@ -46,14 +46,17 @@ export const walkmanStory = seed.walkmanStory.map((chapter) => ({
   photoAlt: chapter.photo ? en.objectAlt[chapter.photo] : undefined,
 }))
 
-// Only the Walkman has a full Logbook in the seed data.
-// Every other object shows what the seed has (story, condition, year, maker).
+// The complete Logbooks are in the seed file, one per object id. Every other
+// object shows what the seed has (story, condition, year, maker).
+// The Walkman has no `context` of its own: it shares the first three chapters
+// of its story on the home page.
 export function getLogbook(id) {
-  if (id !== 'walkman-tps-l2') return null
-  const p = seed.walkmanLogbook
+  const logbook = seed.logbooks[id]
+  if (!logbook) return null
   return {
-    ...p,
-    related: p.related.map(getObject).filter(Boolean),
+    ...logbook,
+    context: logbook.context ?? walkmanStory.slice(0, 3),
+    related: logbook.related.map(getObject).filter(Boolean),
   }
 }
 

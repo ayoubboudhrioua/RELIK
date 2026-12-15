@@ -26,7 +26,7 @@ export default function Styleguide() {
   const { crtOn, setCrtOn } = useCrtEffects()
   const [faderValue, setFaderValue] = useState(4)
   const [faderValue2, setFaderValue2] = useState(2)
-  const [count, setCount] = useState(18)
+  const [count, setCount] = useState(40)
   const [period, setPeriod] = useState('80s')
 
   const sections = [

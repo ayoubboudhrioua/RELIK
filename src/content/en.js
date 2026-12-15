@@ -237,7 +237,7 @@ export const en = {
     notFoundTitle: 'No object with that accession',
     notFoundText: 'It may have been moved. Search the archive instead.',
     partialNote:
-      'This Logbook shows what the archive has so far. Only the Walkman TPS-L2 has a complete sample Logbook.',
+      'This Logbook shows what the archive has so far. The Walkman TPS-L2, the PlayStation 2, the Nintendo DS and the iPod classic have a complete sample Logbook.',
     maker: 'Maker',
     year: 'Year',
     category: 'Category',
@@ -476,6 +476,62 @@ export const en = {
     'objects/nokia-3310.webp':
       'Nokia 3310: a dark blue mobile phone with a small monochrome screen and a rounded keypad.',
     'objects/pager.webp': 'Motorola LX2 plus pager: a small black device with a wide screen and four buttons.',
+    'objects/ps2.webp':
+      'PlayStation 2: a tall black ribbed console standing on a blue base, with a black DualShock 2 controller in front of it.',
+    'objects/xbox.webp':
+      'Xbox: a large black console with a green round badge in the middle of an X, and a black controller.',
+    'objects/gamecube.webp':
+      'Nintendo GameCube: a small purple cube-shaped console with a purple controller plugged into its front.',
+    'objects/roomba.webp':
+      'First-generation iRobot Roomba seen from above: a round silver robot vacuum with a black bumper and three buttons marked S, M and L.',
+    'objects/ds.webp':
+      'Original Nintendo DS unfolded: a bright blue handheld console with two screens, a cross-shaped pad and four buttons.',
+    'objects/psp.webp':
+      'Sony PSP-1000: a black handheld console with a wide screen between a cross-shaped pad and four shape buttons.',
+    'objects/razr.webp':
+      'Motorola RAZR V3 unfolded: a thin silver flip phone with a dark screen and a flat metal keypad.',
+    'objects/xbox-360.webp':
+      'Xbox 360: a white upright console with a grey hard drive on top and a white wireless controller.',
+    'objects/guitar-hero.webp':
+      'Guitar Hero controller: a small black and white plastic guitar with five coloured buttons on its neck.',
+    'objects/ipod-shuffle.webp':
+      'First-generation iPod shuffle: a narrow white plastic music player with a round control pad and no screen.',
+    'objects/palm-tx.webp':
+      'Palm TX: a dark blue pocket organiser lying at an angle, with a colour touchscreen showing a web page and a round navigation button.',
+    'objects/nabaztag.webp':
+      'Nabaztag: a smooth white plastic rabbit shaped like a cone, with one ear up and one ear pointing sideways.',
+    'objects/wii.webp':
+      'Nintendo Wii: a slim white console standing in a grey base, with a white remote and its wrist strap leaning against it.',
+    'objects/ps3.webp':
+      'PlayStation 3: a wide, curved glossy black console lying flat, with a silver strip and a front disc slot.',
+    'objects/ipod-classic.webp':
+      'iPod classic: a dark grey metal music player lying at an angle, with a small screen above a black click wheel.',
+    'objects/kinect.webp':
+      'Kinect for Xbox 360: a long glossy black sensor bar with three round lenses, on a small stand.',
+    'objects/ipad.webp':
+      'First-generation iPad seen from the front: a large dark screen with a wide black border and one round button.',
+    'objects/3ds.webp':
+      'Nintendo 3DS unfolded: a turquoise handheld console with two screens, a round pad, a cross-shaped pad and four buttons.',
+    'objects/ps-vita.webp':
+      'PlayStation Vita: a black oval handheld console with a wide screen between two small sticks, a cross-shaped pad and four buttons.',
+    'objects/wii-u.webp':
+      'Nintendo Wii U: a white tablet-shaped controller with a large screen, in front of a small white console.',
+    'objects/ouya.webp':
+      'OUYA: a small dark grey cube-shaped console with a rounded base, beside a silver and black controller.',
+    'objects/chromecast.webp':
+      'Second-generation Chromecast: a glossy black disc with a short flat cable ending in an HDMI plug.',
+    'objects/ps2-front.webp':
+      'PlayStation 2 lying flat: a black ribbed console with a blue PS2 logo on its lid and two blue USB ports.',
+    'objects/ds-closed.webp':
+      'Original Nintendo DS closed: a metallic blue case with scratches on the lid and a green cartridge showing at the front edge.',
+    'objects/ipod-classic-worn.webp':
+      'A worn black iPod classic, with scratches on its click wheel and dust on its screen.',
+    'photographs/ps2-board.webp':
+      'The green main board of a PlayStation 2 on weathered wooden planks, with a large silver chip marked EE and a round battery.',
+    'photographs/ds-board.webp':
+      'The green main board of an original Nintendo DS, with four round button contacts on each side and a small microphone at the bottom.',
+    'photographs/ipod-classic-open.webp':
+      'An opened iPod classic: a small hard drive in the front half, a yellow battery and an orange ribbon cable in the back half.',
     'photographs/walkman-teardown.webp':
       'Inside a 1979 Walkman TPS-L2 during a teardown: the circuit board, the two green headphone jacks and the orange Hotline button.',
     'photographs/minitels-installation.webp': 'Several Minitel terminals in a dark room, their screens glowing white.',
@@ -528,7 +584,7 @@ export const en = {
       fieldHint: 'As written on the device, for example Walkman TPS-L2.',
       fieldError: 'Enter the object name so the Logbook has a title.',
       screenBoot: 'RELIK ARCHIVE TERMINAL',
-      screenReady: '> 18 OBJECTS ON FILE',
+      screenReady: '> 40 OBJECTS ON FILE',
       screenError: '> NO SIGNAL. CHECK THE CABLE',
       counterLabel: 'Objects found',
       minus: 'Fewer',
@@ -559,6 +615,7 @@ export const en = {
       { id: '80s', label: '1980s' },
       { id: '90s', label: '1990s' },
       { id: '00s', label: '2000s' },
+      { id: '10s', label: '2010s' },
     ],
     notes: {
       Panel: 'Section container. Four screws, an optional engraved model plate, putty or graphite casing.',

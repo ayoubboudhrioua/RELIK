@@ -56,8 +56,8 @@ University web development course ("Projet Web"), SUP'COM, Université de Cartha
 
 ## Evidence on Hand
 
-- Facts: `docs/relik-seed-data.json` (18 objects, Walkman story and Logbook, Lab presets and outcomes, sample collection, mission). Do not invent dates, specs or prices; uncertain dates take "c.".
-- Photographs: `photos/objects/*.webp` (19 transparent cut-outs) and `photos/photographs/*.webp` (6 context photos), all Wikimedia Commons, credited in each folder's `CREDITS.md`.
+- Facts: `src/data/relik-seed-data.json` (40 objects from 1963 to 2015, Walkman story, four full Logbooks, Lab presets and outcomes, sample collection, mission). Do not invent dates, specs or prices; uncertain dates take "c.". Sources of the 2000s and 2010s devices: `docs/SOURCES.md`.
+- Photographs: `public/images/objects/*.webp` (transparent cut-outs) and `public/images/photographs/*.webp` (context photos), all from Wikimedia Commons, credited in `src/data/credits.js` and on `/credits`.
 - Absent and must not be fabricated: testimonials, partner logos, awards, usage statistics, real user memories. Every invented memory, condition note or repair log entry is labelled **Sample**.
 
 ## Product Principles

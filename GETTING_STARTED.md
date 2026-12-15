@@ -91,11 +91,20 @@ Then open a Pull Request on GitHub.
 | All interface text                     | `src/content/en.js`                            |
 | Object facts (names, years, stories)   | `src/data/relik-seed-data.json`                |
 | Photo credits                          | `src/data/credits.js` (shown on `/credits`)    |
+| Sources of the facts                   | `docs/SOURCES.md`                              |
 | Decision Lab maths                     | `src/lab/model.js` (tested in `model.test.js`) |
 | The API (accounts, collections)        | `server/` (tested in `server/server.test.js`)  |
 | The database (tables, queries)         | `server/migrations/`, `server/repositories/`   |
 | Design tokens (colours, type, spacing) | `src/styles/tokens.css`                        |
 | How the parts fit together             | `docs/ARCHITECTURE.md`, `docs/DATABASE.md`     |
+
+## Adding an object
+
+1. **Photo:** pick one on Wikimedia Commons under CC0, CC BY, CC BY-SA or public domain. `npm run cut-out` removes a plain background (options at the top of `tools/cut-out.mjs`). Save the WebP in `public/images/objects/`, then run `npm run images`.
+2. **Facts:** add the object to `objects` in `src/data/relik-seed-data.json`, with the next accession number, and its source in `docs/SOURCES.md`.
+3. **Text:** add its credit in `src/data/credits.js` and its alt text in `src/content/en.js`.
+4. **Full Logbook (optional):** add an entry under `logbooks` with the object's `id`, and set `hasFullLogbook` to `true`.
+5. Run `npm run test`: it reports a missing credit, alt text or source. The server adds the object to the database at its next start.
 
 ## House rules
 

@@ -166,7 +166,12 @@ describe('/api/objects', () => {
     expect(all.body.length).toBeGreaterThan(10)
 
     const gaming = await call('GET', '/objects?cat=Gaming')
-    expect(gaming.body.map((o) => o.id)).toEqual(['atari-2600', 'game-boy'])
+    expect(gaming.body).toHaveLength(16)
+    expect(gaming.body.slice(0, 3).map((o) => o.id)).toEqual(['atari-2600', 'game-boy', 'playstation-2'])
+
+    const tens = await call('GET', '/objects?period=10s&sort=year-desc')
+    expect(tens.body).toHaveLength(7)
+    expect(tens.body[0].id).toBe('chromecast-2')
 
     expect((await call('GET', '/objects?q=walkman')).body).toHaveLength(1)
     expect((await call('GET', '/objects/game-boy')).body.name).toBe('Game Boy (DMG-01)')

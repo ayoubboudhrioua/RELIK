@@ -23,12 +23,12 @@ test('A: Home → Archive → filter → object → save → My Collection', asy
   if (isPhone(testInfo)) {
     await page.getByRole('button', { name: /Filters/ }).click()
     await page.getByRole('dialog').getByLabel('Gaming').check()
-    await page.getByRole('button', { name: /Show 2 objects/ }).click()
+    await page.getByRole('button', { name: /Show 16 objects/ }).click()
   } else {
     await page.getByLabel('Gaming').check()
   }
   await expect(page).toHaveURL(/cat=Gaming/)
-  await expect(page.getByRole('status').filter({ hasText: 'objects found' })).toHaveText('2 objects found')
+  await expect(page.getByRole('status').filter({ hasText: 'objects found' })).toHaveText('16 objects found')
 
   // Open the Game Boy Logbook and save it.
   await page

@@ -8,7 +8,7 @@ import { useToast } from '../../components/Toast/Toast.jsx'
 import { useCollection } from '../../hooks/useCollection.jsx'
 import { useAuth } from '../../hooks/useAuth.jsx'
 import { usePageTitle } from '../../hooks/usePageTitle.js'
-import { getObject, getLogbook, objects, walkmanStory, periods, labPresets } from '../../data/objects.js'
+import { getObject, getLogbook, objects, periods, labPresets } from '../../data/objects.js'
 import { creditFor } from '../../data/credits.js'
 import { en } from '../../content/en.js'
 import { format } from '../../content/format.js'
@@ -19,8 +19,8 @@ import { imageSize } from '../../data/imageSizes.js'
 const t = en.Logbook
 
 // The Device Logbook: one object's documented identity, laid out like a
-// service manual. Only the Walkman has a complete sample Logbook; other
-// objects show what the seed data has.
+// service manual. The objects listed under `logbooks` in the seed data have a
+// complete sample Logbook; the others show what the seed data has.
 export function Logbook() {
   const { id } = useParams()
   const object = getObject(id)
@@ -178,7 +178,7 @@ function Related({ number, items }) {
   )
 }
 
-// ---------- The complete Walkman Logbook ----------
+// ---------- A complete Logbook ----------
 function FullLogbook({ object, Logbook }) {
   const sample = Logbook.sample
   const sections = [
@@ -215,7 +215,7 @@ function FullLogbook({ object, Logbook }) {
 
           <LogbookSection id="context" number={2} title={t.context}>
             <ol role="list" className={styles.chapters}>
-              {walkmanStory.slice(0, 3).map((chapter) => (
+              {Logbook.context.map((chapter) => (
                 <li key={chapter.chapter}>
                   <p className={styles.chapterMeta}>
                     <span>{chapter.phase}</span>
@@ -273,7 +273,7 @@ function FullLogbook({ object, Logbook }) {
                   </div>
                 ))}
               </dl>
-              <Figure src="photographs/walkman-teardown.webp" n={2} caption={walkmanStory[3].title} />
+              <Figure src={Logbook.figure.src} n={2} caption={Logbook.figure.caption} />
             </div>
           </LogbookSection>
 

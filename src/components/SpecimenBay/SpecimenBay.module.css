@@ -149,6 +149,11 @@
   letter-spacing: 0.02em;
 }
 
+/* A year stays on one line, even next to "Other electronics" in a narrow card. */
+.meta > span:first-child {
+  flex-shrink: 0;
+}
+
 .metaRule {
   width: 1px;
   height: 1em;

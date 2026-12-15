@@ -17,7 +17,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "images": "node tools/optimise-images.mjs"
+    "images": "node tools/optimise-images.mjs",
+    "cut-out": "node tools/cut-out.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -14,7 +14,14 @@ const periodIds = periods.map((p) => p.id)
 describe('archive search', () => {
   it('finds objects by name, maker or story, ignoring case', () => {
     expect(filterObjects(objects, { q: 'walkman' }).map((o) => o.id)).toContain('walkman-tps-l2')
-    expect(filterObjects(objects, { q: 'NINTENDO' }).map((o) => o.id)).toEqual(['game-boy'])
+    expect(filterObjects(objects, { q: 'NINTENDO' }).map((o) => o.id)).toEqual([
+      'game-boy',
+      'gamecube',
+      'nintendo-ds',
+      'wii',
+      'nintendo-3ds',
+      'wii-u',
+    ])
     expect(filterObjects(objects, { q: 'floppy' }).map((o) => o.id)).toEqual(
       expect.arrayContaining(['floppy-3-5', 'digital-mavica-fd85']),
     )
@@ -39,9 +46,15 @@ describe('archive filters and sort', () => {
     expect(result.map((o) => o.id)).toEqual(['rio-pmp300'])
   })
 
+  it('shows the seven devices of the 2010s', () => {
+    const result = filterObjects(objects, { period: '10s' })
+    expect(result).toHaveLength(7)
+    expect(result.every((o) => o.year >= 2010 && o.year <= 2019)).toBe(true)
+  })
+
   it('sorts oldest first by default, newest first, or by name', () => {
     expect(filterObjects(objects)[0].id).toBe('compact-cassette') // 1963
-    expect(filterObjects(objects, { sort: 'year-desc' })[0].year).toBe(2000)
+    expect(filterObjects(objects, { sort: 'year-desc' })[0].year).toBe(2015)
     const names = filterObjects(objects, { sort: 'name' }).map((o) => o.name)
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
   })
