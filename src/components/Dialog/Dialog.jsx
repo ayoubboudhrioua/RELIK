@@ -10,6 +10,7 @@ import styles from './Dialog.module.css'
 // - title: the dialog heading (also its accessible name)
 // - size: 'md' | 'lg'
 // - tone: 'putty' | 'graphite'
+// data-lenis-prevent: the mouse wheel scrolls the dialog, not the page behind it.
 export function Dialog({ open, onClose, title, size = 'md', tone = 'putty', children }) {
   const ref = useRef(null)
   const titleId = useId()
@@ -24,6 +25,7 @@ export function Dialog({ open, onClose, title, size = 'md', tone = 'putty', chil
   return (
     <dialog
       ref={ref}
+      data-lenis-prevent=""
       className={`${styles.dialog} ${styles[size] ?? ''}`}
       data-room={tone === 'graphite' ? 'dark' : undefined}
       data-tone={tone}
